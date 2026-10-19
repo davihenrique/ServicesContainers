@@ -1,0 +1,16 @@
+services:
+  socks5-proxy:
+    image: docker.io/library/alpine:latest
+    container_name: socks5-proxy
+    restart: unless-stopped
+    ports:
+      - "1080:1080"
+    # "$$" é o escape do compose para um "$" literal, que só deve ser expandido pelo sh do container.
+    command:
+      - sh
+      - -c
+      - |
+        apk add --no-cache dante-server &&
+        INTF=$$(ip route show | awk '/default/ {print $$5}') &&
+        printf 'logoutput: stderr\ninternal: 0.0.0.0 port = 1080\nexternal: %s\nmethod: none\nclient pass { from: 0.0.0.0/0 to: 0.0.0.0/0 }\nsocks pass { from: 0.0.0.0/0 to: 0.0.0.0/0 }\n' "$$INTF" > /etc/sockd.conf &&
+        exec sockd
