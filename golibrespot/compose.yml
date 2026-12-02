@@ -1,0 +1,8 @@
+services:
+  go-librespot:
+    image: ghcr.io/devgianlu/go-librespot:latest
+    container_name: go-librespot
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./config:/config:Z
