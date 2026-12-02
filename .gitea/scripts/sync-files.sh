@@ -49,6 +49,7 @@ for service in $REMOVED; do
   if [ -d "$DEST_DIR/$service" ]; then
     if [ ! -w "$DEST_DIR/$service" ]; then deny "$DEST_DIR/$service"; fi
     if [ ! -w "$DEST_DIR" ]; then deny "$DEST_DIR"; fi
+    if [ -d "$DEST_DIR/.trash" ] && [ ! -w "$DEST_DIR/.trash" ]; then deny "$DEST_DIR/.trash"; fi
   fi
 done
 if [ -n "$denied" ]; then
