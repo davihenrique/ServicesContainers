@@ -1,0 +1,24 @@
+# Spotify oficial sem som: aparece como dispositivo no Spotify Connect e "toca" em tempo real.
+# Login (so na primeira vez): ssh -L 6080:localhost:6080 davi@srv01
+# e abra http://localhost:6080/vnc.html
+services:
+  spotify:
+    build: .
+    image: localhost/spotify-headless:latest
+    container_name: spotify
+    # Nome que aparece na lista de dispositivos do Spotify
+    hostname: srv01-spotify
+    restart: unless-stopped
+    # Repassa o SIGTERM aos processos (senao o stop espera 10s e mata na forca)
+    init: true
+    shm_size: 512m
+    mem_limit: 2g
+    ports:
+      # So localhost: o noVNC nao tem senha, acesse por tunel SSH
+      - "127.0.0.1:6080:6080"
+    volumes:
+      # Login e configuracoes do Spotify
+      - spotify-config:/home/spotify/.config/spotify
+
+volumes:
+  spotify-config:
