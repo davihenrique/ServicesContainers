@@ -5,4 +5,5 @@ audio_backend: "pipe"
 audio_backend_output_pipe: "/dev/null"
 initial_volume: 50
 zeroconf_enabled: true
+zeroconf_port: 1234
 zeroconf_backend: "builtin"
