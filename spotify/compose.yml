@@ -1,5 +1,5 @@
 # Spotify oficial sem som: aparece como dispositivo no Spotify Connect e "toca" em tempo real.
-# Login (so na primeira vez): abra http://srv01:6080/vnc.html e use a senha do VNC
+# Login (so na primeira vez): abra http://srv01:6080 e use a senha do VNC
 # (secret SPOTIFY_VNC_PASSWORD do Gitea, gravado no .env pelo deploy).
 services:
   spotify:

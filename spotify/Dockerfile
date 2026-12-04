@@ -24,6 +24,11 @@ RUN apt-get update \
  && apt-get autoremove -y \
  && rm -rf /var/lib/apt/lists/*
 
+# A raiz da porta 6080 redireciona para o noVNC, ja conectando e ajustando a tela a janela
+RUN printf '%s\n' '<!DOCTYPE html>' \
+    '<meta http-equiv="refresh" content="0; url=vnc.html?autoconnect=true&resize=scale">' \
+    > /usr/share/novnc/index.html
+
 RUN useradd -m -u 1000 spotify \
  && mkdir -p /home/spotify/.config/spotify \
  && chown -R spotify:spotify /home/spotify
