@@ -1,6 +1,6 @@
 # Spotify oficial sem som: aparece como dispositivo no Spotify Connect e "toca" em tempo real.
-# Login (so na primeira vez): ssh -L 6080:localhost:6080 davi@srv01
-# e abra http://localhost:6080/vnc.html
+# Login (so na primeira vez): abra http://srv01:6080/vnc.html e use a senha do VNC
+# (secret SPOTIFY_VNC_PASSWORD do Gitea, gravado no .env pelo deploy).
 services:
   spotify:
     build: .
@@ -14,8 +14,10 @@ services:
     shm_size: 512m
     mem_limit: 2g
     ports:
-      # So localhost: o noVNC nao tem senha, acesse por tunel SSH
-      - "127.0.0.1:6080:6080"
+      - "6080:6080"
+    environment:
+      # Senha do noVNC (o VNC so usa os 8 primeiros caracteres). Obrigatoria: a porta fica aberta.
+      - VNC_PASSWORD=${VNC_PASSWORD:?defina VNC_PASSWORD no .env}
     volumes:
       # Login e configuracoes do Spotify
       - spotify-config:/home/spotify/.config/spotify

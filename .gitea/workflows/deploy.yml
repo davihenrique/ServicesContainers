@@ -119,6 +119,8 @@ jobs:
           ENV_QBITTORRENT: |
             QBT_WEBUI_USERNAME=${{ secrets.QBT_WEBUI_USERNAME }}
             QBT_WEBUI_PASSWORD=${{ secrets.QBT_WEBUI_PASSWORD }}
+          ENV_SPOTIFY: |
+            VNC_PASSWORD=${{ secrets.SPOTIFY_VNC_PASSWORD }}
         run: sh .gitea/scripts/sync-env.sh
 
       - name: Restart changed services

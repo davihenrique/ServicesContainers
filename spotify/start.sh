@@ -24,8 +24,14 @@ until [ -e /tmp/.X11-unix/X99 ] && pactl info >/dev/null 2>&1; do
 done
 pactl set-default-sink fake
 
-# VNC sem senha so dentro do container; no host a porta fica presa em 127.0.0.1
-x11vnc -display :99 -forever -shared -nopw -localhost -rfbport 5900 -quiet &
+# VNC com senha (o noVNC pede ao conectar). O arquivo evita a senha na linha de comando.
+if [ -z "${VNC_PASSWORD:-}" ]; then
+  echo "VNC_PASSWORD nao definida" >&2
+  exit 1
+fi
+x11vnc -storepasswd "$VNC_PASSWORD" "$XDG_RUNTIME_DIR/vncpasswd" >/dev/null
+unset VNC_PASSWORD
+x11vnc -display :99 -forever -shared -rfbauth "$XDG_RUNTIME_DIR/vncpasswd" -localhost -rfbport 5900 -quiet &
 websockify --web /usr/share/novnc 6080 localhost:5900 &
 
 while true; do
