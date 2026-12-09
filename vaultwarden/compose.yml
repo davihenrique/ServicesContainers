@@ -1,0 +1,21 @@
+services:
+  vaultwarden:
+    image: docker.io/vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: always
+    ports:
+      # Só localhost: sem HTTP exposto na rede, a entrada é o tailscale serve
+      - "127.0.0.1:8222:80"
+    environment:
+      - TZ=America/Sao_Paulo
+      # URL pública exata (com a porta): usada em links, anexos e WebAuthn
+      - DOMAIN=https://srv01.tail5569e.ts.net:8443
+      # Deixe true só até criar sua conta no cofre web; depois mude para false e faça o deploy.
+      - SIGNUPS_ALLOWED=true
+      - INVITATIONS_ALLOWED=false
+      - SHOW_PASSWORD_HINT=false
+      # O tailscale serve repassa o IP do cliente neste header (aparece nos logs de login)
+      - IP_HEADER=X-Forwarded-For
+    volumes:
+      # Banco SQLite, anexos e chaves: é isto que precisa de backup
+      - ./data:/data:z
