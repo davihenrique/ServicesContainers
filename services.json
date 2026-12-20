@@ -1,0 +1,110 @@
+{
+  "podmans": [
+    {
+      "id": "1",
+      "title": "Nextcloud",
+      "url": "https://srv01.tail5569e.ts.net:20210",
+      "description": "Arquivos e sincronizacao",
+      "icon": "nextcloud",
+      "monitor": "25"
+    },
+    {
+      "id": "3",
+      "title": "Gitea",
+      "port": "3000",
+      "description": "Repositorios Git e CI",
+      "icon": "gitea",
+      "monitor": "20"
+    },
+    {
+      "id": "4",
+      "title": "Jellyfin",
+      "url": "https://srv01.tail5569e.ts.net:20110",
+      "description": "Filmes e series",
+      "icon": "jellyfin",
+      "monitor": "21"
+    },
+    {
+      "id": "5",
+      "title": "Navidrome",
+      "url": "https://srv01.tail5569e.ts.net:20120",
+      "description": "Biblioteca de musicas",
+      "icon": "navidrome",
+      "monitor": "24"
+    },
+    {
+      "id": "6",
+      "title": "qBittorrent",
+      "url": "https://srv01.tail5569e.ts.net:20310",
+      "description": "Downloads via torrent",
+      "icon": "qbittorrent",
+      "monitor": "23"
+    },
+    {
+      "id": "7",
+      "title": "Immich",
+      "url": "https://srv01.tail5569e.ts.net:20130",
+      "description": "Gerenciador de fotos",
+      "icon": "immich",
+      "monitor": "22"
+    },
+    {
+      "id": "8",
+      "title": "Viewbot Spotify",
+      "url": "https://srv01.tail5569e.ts.net:20140",
+      "description": "Bot Spotify",
+      "icon": "spotify",
+      "monitor": "28"
+    },
+    {
+      "id": "9",
+      "title": "Vaultwarden",
+      "url": "https://srv01.tail5569e.ts.net:20920",
+      "description": "Cofre de senhas",
+      "icon": "vaultwarden-light",
+      "monitor": "29"
+    }
+  ],
+  "vms": [
+    {
+      "id": "v1",
+      "title": "VM Deploy",
+      "url": "https://vm-deploy:9090",
+      "description": "VM AlmaLinux",
+      "icon": "alma-linux"
+    },
+    {
+      "id": "v2",
+      "title": "VM DB",
+      "url": "https://vm-db:9090",
+      "description": "VM AlmaLinux",
+      "icon": "alma-linux"
+    }
+  ],
+  "administracao": [
+    {
+      "id": "2",
+      "title": "Cockpit",
+      "port": "9090",
+      "description": "Administracao do servidor",
+      "https": true,
+      "icon": "cockpit"
+    },
+    {
+      "id": "7",
+      "title": "Uptime Kuma",
+      "url": "https://srv01.tail5569e.ts.net:20910",
+      "description": "Monitoramento dos servicos",
+      "icon": "uptime-kuma"
+    }
+  ],
+  "externos": [
+    {
+      "id": "e1",
+      "title": "Tailscale",
+      "url": "https://console.tailscale.com/admin/machines",
+      "description": "Painel da rede Tailscale",
+      "icon": "tailscale"
+    }
+  ]
+}

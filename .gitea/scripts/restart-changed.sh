@@ -15,7 +15,10 @@ set -e
 . "$(dirname "$0")/ssh.sh"
 
 # shellcheck disable=SC2086 # space-separated lists on purpose
-SERVICES=$(services_of $FILES $DELETE $ENV_CHANGED | tr '\n' ' ')
+# Root files (no "/", e.g. services.json) belong to no service
+SERVICE_PATHS=$(for file in $FILES $DELETE; do case "$file" in */*) echo "$file" ;; esac; done)
+# shellcheck disable=SC2086 # space-separated lists on purpose
+SERVICES=$(services_of $SERVICE_PATHS $ENV_CHANGED | tr '\n' ' ')
 
 if [ -z "$SERVICES" ]; then
   echo "No service changed - nothing to restart"

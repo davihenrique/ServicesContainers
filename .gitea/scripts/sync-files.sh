@@ -8,6 +8,7 @@
 #
 # Input (env):
 #   FILES            space-separated files to copy, relative to the repo root
+#                    (root files such as services.json are rewritten in place, see below)
 #   DELETE           space-separated files to remove, relative to the repo root
 #   REMOVED          space-separated service folders deleted entirely from the repo
 #   DEST_DIR         destination folder on the server
@@ -70,8 +71,18 @@ if [ -n "$FILES" ]; then
       echo "created folder  $DEST_DIR/$dir"
     fi
     if [ -e "$DEST_DIR/$file" ]; then action="replaced file "; else action="created file  "; fi
-    cp "$file" "$DEST_DIR/$file.tmp"
-    mv "$DEST_DIR/$file.tmp" "$DEST_DIR/$file"
+    case "$file" in
+      */*)
+        cp "$file" "$DEST_DIR/$file.tmp"
+        mv "$DEST_DIR/$file.tmp" "$DEST_DIR/$file"
+        ;;
+      *)
+        # Root file: rewritten in place, keeping the inode. It is bind-mounted as a single
+        # file into containers (e.g. services.json in the homepage), and a bind mount keeps
+        # pointing to the old inode after a rename.
+        cat "$file" > "$DEST_DIR/$file"
+        ;;
+    esac
     echo "$action $DEST_DIR/$file"
   done
 fi
