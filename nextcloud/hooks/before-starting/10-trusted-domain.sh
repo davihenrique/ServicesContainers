@@ -6,6 +6,17 @@
 
 OCC="php /var/www/html/occ"
 
+# Quando o db sobe junto (deploy), ele pode ainda não aceitar conexões: espera até 60 s
+i=0
+until OUT=$($OCC config:system:get trusted_domains --output=json 2>&1); do
+    i=$((i + 1))
+    if [ "$i" -ge 30 ]; then
+        echo "[trusted-domain] occ não respondeu em 60 s, nada alterado: $OUT" >&2
+        exit 0
+    fi
+    sleep 2
+done
+
 for DOMAIN in ${OVERWRITEHOST%%:*} $EXTRA_TRUSTED_DOMAINS; do
     if ! JSON=$($OCC config:system:get trusted_domains --output=json); then
         echo "[trusted-domain] não consegui ler trusted_domains, nada alterado" >&2
