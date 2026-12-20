@@ -9,10 +9,16 @@
 
 name: immich
 
+# Versão fixa aqui, e não pelo IMMICH_VERSION do .env do servidor: o deploy recria os
+# containers sem "pull", então só uma etiqueta nova (que ainda não está no servidor) faz a
+# imagem ser baixada. Para atualizar, troque as duas etiquetas abaixo (servidor e ML, sempre
+# a mesma versão) e faça o deploy. Antes de mudar de versão principal (v3 -> v4), leia o
+# guia de migração do Immich.
+
 services:
   immich-server:
     container_name: immich_server
-    image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION:-release}
+    image: ghcr.io/immich-app/immich-server:v3.4.3
     # extends:
     #   file: hwaccel.transcoding.yml
     #   service: cpu # set to one of [nvenc, quicksync, rkmpp, vaapi, vaapi-wsl] for accelerated transcoding
@@ -36,7 +42,7 @@ services:
     container_name: immich_machine_learning
     # For hardware acceleration, add one of -[armnn, cuda, rocm, openvino, rknn] to the image tag.
     # Example tag: ${IMMICH_VERSION:-release}-cuda
-    image: ghcr.io/immich-app/immich-machine-learning:${IMMICH_VERSION:-release}
+    image: ghcr.io/immich-app/immich-machine-learning:v3.4.3
     # extends: # uncomment this section for hardware acceleration - see https://docs.immich.app/features/ml-hardware-acceleration
     #   file: hwaccel.ml.yml
     #   service: cpu # set to one of [armnn, cuda, rocm, openvino, openvino-wsl, rknn] for accelerated inference - use the `-wsl` version for WSL2 where applicable
