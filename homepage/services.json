@@ -123,26 +123,6 @@
       ]
     },
     {
-      "id": "administracao",
-      "title": "Administração",
-      "items": [
-        {
-          "id": "cockpit",
-          "title": "Cockpit",
-          "description": "Administracao do servidor",
-          "icon": "cockpit",
-          "url": "https://srv01.tail5569e.ts.net:20930"
-        },
-        {
-          "id": "uptime-kuma",
-          "title": "Uptime Kuma",
-          "description": "Monitoramento dos servicos",
-          "icon": "uptime-kuma",
-          "url": "https://srv01.tail5569e.ts.net:20910"
-        }
-      ]
-    },
-    {
       "id": "externos",
       "title": "Links Externos",
       "items": [
