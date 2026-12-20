@@ -1,118 +1,138 @@
 {
-  "podmans": [
+  "version": 2,
+  "title": "srv01",
+  "sections": [
     {
-      "id": "1",
-      "title": "Nextcloud",
-      "url": "https://srv01.tail5569e.ts.net:20210",
-      "description": "Arquivos e sincronizacao",
-      "icon": "nextcloud",
-      "monitor": "25"
+      "id": "podmans",
+      "title": "Podmans",
+      "items": [
+        {
+          "id": "nextcloud",
+          "title": "Nextcloud",
+          "description": "Arquivos e sincronizacao",
+          "icon": "nextcloud",
+          "url": "https://srv01.tail5569e.ts.net:20210",
+          "monitor": "25"
+        },
+        {
+          "id": "gitea",
+          "title": "Gitea",
+          "description": "Repositorios Git e CI",
+          "icon": "gitea",
+          "port": "3000",
+          "monitor": "20"
+        },
+        {
+          "id": "jellyfin",
+          "title": "Jellyfin",
+          "description": "Filmes e series",
+          "icon": "jellyfin",
+          "url": "https://srv01.tail5569e.ts.net:20110",
+          "monitor": "21"
+        },
+        {
+          "id": "navidrome",
+          "title": "Navidrome",
+          "description": "Biblioteca de musicas",
+          "icon": "navidrome",
+          "url": "https://srv01.tail5569e.ts.net:20120",
+          "monitor": "24"
+        },
+        {
+          "id": "qbittorrent",
+          "title": "qBittorrent",
+          "description": "Downloads via torrent",
+          "icon": "qbittorrent",
+          "url": "https://srv01.tail5569e.ts.net:20310",
+          "monitor": "23"
+        },
+        {
+          "id": "immich",
+          "title": "Immich",
+          "description": "Gerenciador de fotos",
+          "icon": "immich",
+          "url": "https://srv01.tail5569e.ts.net:20130",
+          "monitor": "22"
+        },
+        {
+          "id": "viewbot-spotify",
+          "title": "Viewbot Spotify",
+          "description": "Bot Spotify",
+          "icon": "spotify",
+          "url": "https://srv01.tail5569e.ts.net:20140",
+          "monitor": "28"
+        },
+        {
+          "id": "vaultwarden",
+          "title": "Vaultwarden",
+          "description": "Cofre de senhas",
+          "icon": "vaultwarden-light",
+          "url": "https://srv01.tail5569e.ts.net:20920",
+          "monitor": "29"
+        },
+        {
+          "id": "proxy-socks5",
+          "title": "Proxy SOCKS5",
+          "description": "Guia de uso do proxy",
+          "icon": "globe",
+          "url": "https://srv01.tail5569e.ts.net:20411",
+          "monitor": "27"
+        }
+      ]
     },
     {
-      "id": "3",
-      "title": "Gitea",
-      "port": "3000",
-      "description": "Repositorios Git e CI",
-      "icon": "gitea",
-      "monitor": "20"
+      "id": "vms",
+      "title": "VMs",
+      "items": [
+        {
+          "id": "vm-deploy",
+          "title": "VM Deploy",
+          "description": "VM AlmaLinux",
+          "icon": "alma-linux",
+          "url": "https://vm-deploy:9090"
+        },
+        {
+          "id": "vm-db",
+          "title": "VM DB",
+          "description": "VM AlmaLinux",
+          "icon": "alma-linux",
+          "url": "https://vm-db:9090"
+        }
+      ]
     },
     {
-      "id": "4",
-      "title": "Jellyfin",
-      "url": "https://srv01.tail5569e.ts.net:20110",
-      "description": "Filmes e series",
-      "icon": "jellyfin",
-      "monitor": "21"
+      "id": "administracao",
+      "title": "Administração",
+      "items": [
+        {
+          "id": "cockpit",
+          "title": "Cockpit",
+          "description": "Administracao do servidor",
+          "icon": "cockpit",
+          "port": "9090",
+          "https": true
+        },
+        {
+          "id": "uptime-kuma",
+          "title": "Uptime Kuma",
+          "description": "Monitoramento dos servicos",
+          "icon": "uptime-kuma",
+          "url": "https://srv01.tail5569e.ts.net:20910"
+        }
+      ]
     },
     {
-      "id": "5",
-      "title": "Navidrome",
-      "url": "https://srv01.tail5569e.ts.net:20120",
-      "description": "Biblioteca de musicas",
-      "icon": "navidrome",
-      "monitor": "24"
-    },
-    {
-      "id": "6",
-      "title": "qBittorrent",
-      "url": "https://srv01.tail5569e.ts.net:20310",
-      "description": "Downloads via torrent",
-      "icon": "qbittorrent",
-      "monitor": "23"
-    },
-    {
-      "id": "7",
-      "title": "Immich",
-      "url": "https://srv01.tail5569e.ts.net:20130",
-      "description": "Gerenciador de fotos",
-      "icon": "immich",
-      "monitor": "22"
-    },
-    {
-      "id": "8",
-      "title": "Viewbot Spotify",
-      "url": "https://srv01.tail5569e.ts.net:20140",
-      "description": "Bot Spotify",
-      "icon": "spotify",
-      "monitor": "28"
-    },
-    {
-      "id": "9",
-      "title": "Vaultwarden",
-      "url": "https://srv01.tail5569e.ts.net:20920",
-      "description": "Cofre de senhas",
-      "icon": "vaultwarden-light",
-      "monitor": "29"
-    },
-    {
-      "id": "10",
-      "title": "Proxy SOCKS5",
-      "url": "https://srv01.tail5569e.ts.net:20411",
-      "description": "Guia de uso do proxy",
-      "monitor": "27",
-      "icon": "globe"
-    }
-  ],
-  "vms": [
-    {
-      "id": "v1",
-      "title": "VM Deploy",
-      "url": "https://vm-deploy:9090",
-      "description": "VM AlmaLinux",
-      "icon": "alma-linux"
-    },
-    {
-      "id": "v2",
-      "title": "VM DB",
-      "url": "https://vm-db:9090",
-      "description": "VM AlmaLinux",
-      "icon": "alma-linux"
-    }
-  ],
-  "administracao": [
-    {
-      "id": "2",
-      "title": "Cockpit",
-      "port": "9090",
-      "description": "Administracao do servidor",
-      "https": true,
-      "icon": "cockpit"
-    },
-    {
-      "id": "7",
-      "title": "Uptime Kuma",
-      "url": "https://srv01.tail5569e.ts.net:20910",
-      "description": "Monitoramento dos servicos",
-      "icon": "uptime-kuma"
-    }
-  ],
-  "externos": [
-    {
-      "id": "e1",
-      "title": "Tailscale",
-      "url": "https://console.tailscale.com/admin/machines",
-      "description": "Painel da rede Tailscale",
-      "icon": "tailscale"
+      "id": "externos",
+      "title": "Links Externos",
+      "items": [
+        {
+          "id": "tailscale",
+          "title": "Tailscale",
+          "description": "Painel da rede Tailscale",
+          "icon": "tailscale",
+          "url": "https://console.tailscale.com/admin/machines"
+        }
+      ]
     }
   ]
 }

@@ -6,3 +6,4 @@ src/node_modules
 src/dist
 src/.angular
 !nginx.conf
+!10-user-dir.sh

@@ -27,5 +27,8 @@ else
 fi
 echo "HomePageServer: $(git -C src log -1 --format='%h %s')"
 
+# Pasta da lista editada pela página: não está no repo, e o compose não a cria sozinho
+mkdir -p user
+
 $PODMAN compose build
 $PODMAN compose up -d

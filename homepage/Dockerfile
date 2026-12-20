@@ -13,3 +13,7 @@ FROM docker.io/library/nginx:alpine
 COPY --from=build /app/dist/HomePage/browser/ /usr/share/nginx/html/
 # Substitui o default.conf da imagem (que escutaria na porta 80 do host, pela rede host)
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+# A pasta do services-user.json vem do host (./user) com o dono do host. A imagem roda os
+# scripts de /docker-entrypoint.d como root antes do nginx: este passa a pasta para o
+# usuário dos workers, que gravam o arquivo.
+COPY --chmod=755 10-user-dir.sh /docker-entrypoint.d/10-user-dir.sh

@@ -20,7 +20,9 @@ A página inicial (`https://srv01.tail5569e.ts.net`) é dividida entre dois repo
 
 Um push em qualquer um dos dois roda o `/opt/homepage/update.sh` no servidor. Ele clona ou atualiza o HomePageServer (branch `main`) em `/opt/homepage/src`, constrói a imagem e só troca o container se o build passar. O clone usa a chave `~/.ssh/homepage_clone` do `davi`, cadastrada como Deploy Key, somente leitura, no repo GH/HomePageServer.
 
-O `services.json` e os ícones são montados no container e servidos em `/data/services.json` e `/data/icons/<nome>.svg`: a mudança aparece sem rebuild do Angular. No `services.json`, o campo `icon` é o nome do arquivo em `imgs/`, sem `.svg`, e o campo `monitor` é o ID do monitor no Uptime Kuma, que precisa estar na status page `home`.
+O `services.json` e os ícones são montados no container e servidos em `/data/services.json` e `/data/icons/<nome>.svg`: a mudança aparece sem rebuild do Angular. O formato do `services.json` (versão 2, com seções) está no README do HomePageServer. O campo `icon` é o nome do arquivo em `imgs/`, sem `.svg`. O campo `monitor` é o ID do monitor no Uptime Kuma, que precisa estar na status page `home`.
+
+O `services.json` daqui é a lista **padrão**. Quando a lista é editada pela página (botão Editar), o nginx grava `/opt/homepage/user/services-user.json`, e a página passa a usar esse arquivo. Ele fica fora do repo, e o deploy nunca toca nele. **Restaurar padrão**, na página, apaga o arquivo.
 
 ## Uptime Kuma (AutoKuma)
 

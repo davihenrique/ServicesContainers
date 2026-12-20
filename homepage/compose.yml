@@ -16,3 +16,5 @@ services:
       # arquivos novos, e um bind mount de arquivo continuaria vendo o antigo. O nginx só
       # serve o services.json e imgs/ (ver nginx.conf).
       - ./:/srv/homepage:ro,z
+      # services-user.json: a lista editada pela página (nginx grava aqui, ver nginx.conf)
+      - ./user:/srv/homepage-user:z
