@@ -1,0 +1,12 @@
+{
+  "type": "docker",
+  "name": "Gitea Runner",
+  "docker_container": "gitea-runner",
+  "docker_host_name": "podman",
+  "interval": 60,
+  "retryInterval": 60,
+  "maxretries": 0,
+  "notification_name_list": [
+    "telegram"
+  ]
+}

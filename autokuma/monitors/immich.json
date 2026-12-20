@@ -1,0 +1,12 @@
+{
+  "type": "docker",
+  "name": "Immich",
+  "docker_container": "immich_server",
+  "docker_host_name": "podman",
+  "interval": 60,
+  "retryInterval": 60,
+  "maxretries": 0,
+  "notification_name_list": [
+    "telegram"
+  ]
+}

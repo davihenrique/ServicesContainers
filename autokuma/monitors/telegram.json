@@ -1,0 +1,17 @@
+{
+  "type": "notification",
+  "name": "Telegram Alerta",
+  "active": true,
+  "isDefault": false,
+  "config": {
+    "name": "Telegram Alerta",
+    "type": "telegram",
+    "applyExisting": false,
+    "telegramBotToken": "{{ get_env(name='AUTOKUMA__ENV__TELEGRAM_BOT_TOKEN') }}",
+    "telegramChatID": "{{ get_env(name='AUTOKUMA__ENV__TELEGRAM_CHAT_ID') }}",
+    "telegramServerUrl": "https://api.telegram.org",
+    "telegramTemplateParseMode": "HTML",
+    "telegramUseTemplate": true,
+    "telegramTemplate": "{% raw %}{% if heartbeatJSON %}{% if heartbeatJSON.status == 0 %}🔴 <b>Ops! {{ name | escape }} caiu</b>\n\nO serviço parou de responder. Vou continuar verificando e te aviso assim que voltar. 👀{% elsif heartbeatJSON.status == 1 %}✅ <b>{{ name | escape }} voltou!</b>\n\nTudo certo de novo, o serviço está respondendo normalmente. 🎉{% elsif heartbeatJSON.status == 3 %}🔧 <b>{{ name | escape }} em manutenção</b>\n\nO monitor entrou em modo de manutenção.{% else %}🟡 <b>{{ name | escape }} está instável</b>\n\nO serviço está com dificuldade para responder, aguardando confirmação.{% endif %}\n\n🖥️ <b>Endereço:</b> {{ hostnameOrURL | escape }}{% if heartbeatJSON.msg != blank %}\n💬 <b>Detalhe:</b> {{ heartbeatJSON.msg | escape }}{% endif %}{% if heartbeatJSON.ping %}\n⏱️ <b>Tempo de resposta:</b> {{ heartbeatJSON.ping }} ms{% endif %}\n🕒 <b>Quando:</b> {{ heartbeatJSON.localDateTime }}{% else %}👋 <b>Olá!</b>\n\nEsta é uma mensagem de teste do Uptime Kuma. Se você está lendo isso, as notificações pelo Telegram estão funcionando direitinho. ✅{% endif %}{% endraw %}"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "http",
+  "name": "Jellyfin",
+  "url": "https://srv01.tail5569e.ts.net:20110/health",
+  "interval": 30,
+  "retryInterval": 30,
+  "maxretries": 0,
+  "timeout": 24,
+  "accepted_statuscodes": [
+    "200-299"
+  ],
+  "notification_name_list": [
+    "telegram"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "docker",
+  "name": "gitea",
+  "docker_container": "gitea",
+  "docker_host_name": "podman",
+  "interval": 30,
+  "retryInterval": 30,
+  "maxretries": 0,
+  "notification_name_list": [
+    "telegram"
+  ]
+}

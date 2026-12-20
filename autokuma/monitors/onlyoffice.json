@@ -1,0 +1,12 @@
+{
+  "type": "docker",
+  "name": "Onlyoffice",
+  "docker_container": "onlyoffice",
+  "docker_host_name": "podman",
+  "interval": 30,
+  "retryInterval": 30,
+  "maxretries": 0,
+  "notification_name_list": [
+    "telegram"
+  ]
+}

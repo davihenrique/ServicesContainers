@@ -1,0 +1,33 @@
+# AutoKuma: mantém os monitores, a notificação e o host Docker do Uptime Kuma a partir dos
+# arquivos em ./monitors (um arquivo por entidade; o nome do arquivo é o ID no AutoKuma).
+# Monitores criados pela interface do Kuma não são tocados. Os definidos aqui são recriados
+# se apagados na interface, e removidos do Kuma quando o arquivo sai do repo.
+# Fora daqui (feito na interface): status pages, usuários e configurações gerais do Kuma.
+services:
+  autokuma:
+    image: ghcr.io/bigboot/autokuma:2.0.0
+    container_name: autokuma
+    restart: always
+    # O Kuma escuta só em 127.0.0.1:20910 na rede do host (ver uptime-kuma/compose.yml)
+    network_mode: host
+    environment:
+      - AUTOKUMA__KUMA__URL=http://127.0.0.1:20910
+      # Do .env, gerado pelo deploy a partir dos secrets KUMA_USERNAME, KUMA_PASSWORD,
+      # TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID do Gitea
+      - AUTOKUMA__KUMA__USERNAME=${KUMA_USERNAME:?defina KUMA_USERNAME no .env}
+      - AUTOKUMA__KUMA__PASSWORD=${KUMA_PASSWORD:?defina KUMA_PASSWORD no .env}
+      # Lidas nos arquivos com {{ get_env(name='AUTOKUMA__ENV__...') }} (só esse prefixo é permitido)
+      - AUTOKUMA__ENV__TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:?defina TELEGRAM_BOT_TOKEN no .env}
+      - AUTOKUMA__ENV__TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:?defina TELEGRAM_CHAT_ID no .env}
+      - AUTOKUMA__STATIC_MONITORS=/monitors
+      # Só os arquivos: nada de labels nos containers
+      - AUTOKUMA__DOCKER__ENABLED=false
+      # Arquivo removido do repo = monitor removido do Kuma (depois de 60 s)
+      - AUTOKUMA__ON_DELETE=delete
+    volumes:
+      - ./monitors:/monitors:ro,z
+      # Estado do AutoKuma: qual ID do repo corresponde a qual monitor no Kuma
+      - autokuma-data:/data
+
+volumes:
+  autokuma-data:

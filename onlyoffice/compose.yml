@@ -10,8 +10,22 @@ services:
       - JWT_ENABLED=true
       - JWT_SECRET=cca697ad3b1abd90802d25d9395b8cabb01ffa0fe9128c01701df58e4a7c5097
       - JWT_HEADER=Authorization
+      # O Nextcloud é acessado pela rede interna "office" (IP privado), bloqueado por padrão
+      - ALLOW_PRIVATE_IP_ADDRESS=true
     volumes:
       - ./data:/var/www/onlyoffice/Data:z
       - ./log:/var/log/onlyoffice:z
       - ./lib:/var/lib/onlyoffice:z
       - ./db:/var/lib/postgresql:z
+    # "office": rede compartilhada com o Nextcloud. Containers não alcançam as URLs do tailnet
+    # (o tailscale serve só aceita conexões vindas da tailscale0), então a conversa servidor a
+    # servidor usa http://onlyoffice e http://nextcloud-app. Criada uma vez: podman network create office
+    networks:
+      - default
+      - office
+
+networks:
+  # Rede própria do projeto (<projeto>_default), a mesma de sempre
+  default: {}
+  office:
+    external: true

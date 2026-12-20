@@ -121,6 +121,11 @@ jobs:
             QBT_WEBUI_PASSWORD=${{ secrets.QBT_WEBUI_PASSWORD }}
           ENV_SPOTIFY: |
             VNC_PASSWORD=${{ secrets.SPOTIFY_VNC_PASSWORD }}
+          ENV_AUTOKUMA: |
+            KUMA_USERNAME=${{ secrets.KUMA_USERNAME }}
+            KUMA_PASSWORD=${{ secrets.KUMA_PASSWORD }}
+            TELEGRAM_BOT_TOKEN=${{ secrets.TELEGRAM_BOT_TOKEN }}
+            TELEGRAM_CHAT_ID=${{ secrets.TELEGRAM_CHAT_ID }}
         run: sh .gitea/scripts/sync-env.sh
 
       - name: Restart changed services
