@@ -87,6 +87,7 @@ tailscale serve status
 | 20411 | HTTPS tailnet | socks5-proxy | 8080 | Guia de uso do proxy (gerado de `proxy/GUIA.md`) |
 | 20910 | HTTPS tailnet | uptime-kuma | 3001 | Web |
 | 20920 | HTTPS tailnet | vaultwarden | 80 | Cofre de senhas |
+| 20930 | HTTPS tailnet | Cockpit (do host, fora do repo) | 9090 | Administração do servidor, com o certificado do Tailscale |
 
 ### Serviço novo
 

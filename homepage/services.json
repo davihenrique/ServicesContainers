@@ -109,8 +109,7 @@
           "title": "Cockpit",
           "description": "Administracao do servidor",
           "icon": "cockpit",
-          "port": "9090",
-          "https": true
+          "url": "https://srv01.tail5569e.ts.net:20930"
         },
         {
           "id": "uptime-kuma",
