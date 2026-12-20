@@ -31,4 +31,6 @@ echo "HomePageServer: $(git -C src log -1 --format='%h %s')"
 mkdir -p user
 
 $PODMAN compose build
-$PODMAN compose up -d
+# --force-recreate: o podman-compose não recria o container só porque a imagem mudou, e o
+# container antigo continuaria no ar. Chega aqui só se o build passou.
+$PODMAN compose up -d --force-recreate
