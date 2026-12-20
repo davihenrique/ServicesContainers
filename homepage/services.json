@@ -12,7 +12,7 @@
           "description": "Arquivos e sincronizacao",
           "icon": "nextcloud",
           "url": "https://srv01.tail5569e.ts.net:20210",
-          "monitor": "25"
+          "monitor": "1"
         },
         {
           "id": "gitea",
@@ -20,7 +20,7 @@
           "description": "Repositorios Git e CI",
           "icon": "gitea",
           "port": "3000",
-          "monitor": "20"
+          "monitor": "6"
         },
         {
           "id": "jellyfin",
@@ -28,7 +28,7 @@
           "description": "Filmes e series",
           "icon": "jellyfin",
           "url": "https://srv01.tail5569e.ts.net:20110",
-          "monitor": "21"
+          "monitor": "2"
         },
         {
           "id": "navidrome",
@@ -36,7 +36,7 @@
           "description": "Biblioteca de músicas",
           "icon": "navidrome",
           "url": "https://srv01.tail5569e.ts.net:20120",
-          "monitor": "24"
+          "monitor": "3"
         },
         {
           "id": "qbittorrent",
@@ -44,7 +44,7 @@
           "description": "Downloads via torrent",
           "icon": "qbittorrent",
           "url": "https://srv01.tail5569e.ts.net:20310",
-          "monitor": "23"
+          "monitor": "4"
         },
         {
           "id": "immich",
@@ -52,7 +52,7 @@
           "description": "Gerenciador de fotos",
           "icon": "immich",
           "url": "https://srv01.tail5569e.ts.net:20130",
-          "monitor": "22"
+          "monitor": "11"
         },
         {
           "id": "viewbot-spotify",
@@ -60,7 +60,7 @@
           "description": "Bot Spotify",
           "icon": "spotify",
           "url": "https://srv01.tail5569e.ts.net:20140",
-          "monitor": "28"
+          "monitor": "18"
         },
         {
           "id": "vaultwarden",
@@ -76,7 +76,7 @@
           "description": "Guia de uso do proxy",
           "icon": "globe",
           "url": "https://srv01.tail5569e.ts.net:20411",
-          "monitor": "27"
+          "monitor": "17"
         }
       ]
     },
