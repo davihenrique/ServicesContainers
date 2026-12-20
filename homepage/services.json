@@ -112,13 +112,6 @@
           "description": "VM AlmaLinux",
           "icon": "alma-linux",
           "url": "https://vm-deploy:9090"
-        },
-        {
-          "id": "vm-db",
-          "title": "VM DB",
-          "description": "VM AlmaLinux",
-          "icon": "alma-linux",
-          "url": "https://vm-db:9090"
         }
       ]
     },
