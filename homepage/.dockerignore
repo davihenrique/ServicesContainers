@@ -1,4 +1,4 @@
-# Só src/ (sem .git e node_modules) e o nginx.conf entram no build
+# Só src/ (sem .git e node_modules), o nginx.conf e os scripts de start entram no build
 *
 !src
 src/.git
@@ -7,3 +7,4 @@ src/dist
 src/.angular
 !nginx.conf
 !10-user-dir.sh
+!20-navidrome-auth.sh
