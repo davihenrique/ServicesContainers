@@ -19,7 +19,7 @@
           "title": "Gitea",
           "description": "Repositorios Git e CI",
           "icon": "gitea",
-          "port": "3000",
+          "port": "20940",
           "monitor": "20"
         },
         {
