@@ -34,6 +34,9 @@ chmod 755 "$HOOK"
 set_ini BitTorrent 'Session\DefaultSavePath' /downloads/complete
 set_ini BitTorrent 'Session\TempPath' /downloads/incomplete
 set_ini BitTorrent 'Session\TempPathEnabled' true
+# Porta de escuta dos torrents: igual à publicada no compose.yml (20311 tcp/udp),
+# senão o qBittorrent anuncia aos peers uma porta que não chega ao container.
+set_ini BitTorrent 'Session\Port' 20311
 set_ini AutoRun enabled true
 set_ini AutoRun program "$HOOK"
 

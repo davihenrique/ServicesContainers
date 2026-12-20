@@ -53,8 +53,8 @@ echo ">> Reinício automático no boot (restart: always no podman depende deste 
 systemctl enable podman-restart.service
 
 if systemctl is-active --quiet firewalld; then
-    echo ">> Firewall"
-    firewall-cmd --permanent --add-port=8080/tcp --add-port=6881/tcp --add-port=6881/udp >/dev/null
+    echo ">> Firewall (só o torrent: o WebUI é publicado no tailnet pelo tailscale serve, ver PORTS.md)"
+    firewall-cmd --permanent --add-port=20311/tcp --add-port=20311/udp >/dev/null
     firewall-cmd --reload >/dev/null
 fi
 

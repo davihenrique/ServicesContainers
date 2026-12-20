@@ -5,7 +5,8 @@ services:
     container_name: navidrome
     restart: always
     ports:
-      - "4533:4533"
+      # Só localhost: o acesso é por HTTPS no tailnet (tailscale serve, ver PORTS.md)
+      - "127.0.0.1:20120:4533"
     mem_limit: 2g
     mem_reservation: 512m
     environment:

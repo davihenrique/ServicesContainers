@@ -7,15 +7,17 @@ services:
       - PUID=33
       - PGID=33
       - TZ=America/Sao_Paulo
-      - WEBUI_PORT=8080
+      - WEBUI_PORT=20310
       # Usuário e senha do WebUI, aplicados pelo custom-cont-init.d. Vêm do .env, gerado
       # pelo deploy a partir dos secrets QBT_WEBUI_USERNAME e QBT_WEBUI_PASSWORD do Gitea.
       - QBT_WEBUI_USERNAME=${QBT_WEBUI_USERNAME:-}
       - QBT_WEBUI_PASSWORD=${QBT_WEBUI_PASSWORD:-}
     ports:
-      - "8080:8080"
-      - "6881:6881/tcp"
-      - "6881:6881/udp"
+      # Só localhost: o acesso é por HTTPS no tailnet (tailscale serve, ver PORTS.md)
+      - "127.0.0.1:20310:20310"
+      # Torrent: aberta para a internet (os peers precisam conectar), igual ao Session\Port
+      - "20311:20311/tcp"
+      - "20311:20311/udp"
     volumes:
       - ./config:/config:z
       # Um único volume para incomplete/ e complete/: assim a mudança de pasta

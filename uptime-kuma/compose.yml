@@ -4,7 +4,8 @@ services:
     container_name: uptime-kuma
     restart: always
     ports:
-      - "3001:3001"
+      # Só localhost: o acesso é por HTTPS no tailnet (tailscale serve, ver PORTS.md)
+      - "127.0.0.1:20910:3001"
     # Sem isso o SELinux (container_t) bloqueia o acesso ao socket do podman do host,
     # usado pelos monitores do tipo "Docker Container".
     security_opt:

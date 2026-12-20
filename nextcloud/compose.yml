@@ -27,7 +27,8 @@ services:
     container_name: nextcloud-app
     restart: always
     ports:
-      - "8090:80"
+      # Só localhost: o acesso é por HTTPS no tailnet (tailscale serve, ver PORTS.md)
+      - "127.0.0.1:20210:80"
     depends_on:
       - db
       - redis
@@ -35,6 +36,8 @@ services:
       - ./html:/var/www/html:z
       - /srv/nextcloud:/var/www/html/data:z
       - ./opcache-tuning.ini:/usr/local/etc/php/conf.d/zz-tuning.ini:ro
+      # Scripts executados a cada start (ex.: domínio do tailnet nos trusted_domains)
+      - ./hooks/before-starting:/docker-entrypoint-hooks.d/before-starting:ro,z
     environment:
       - MYSQL_HOST=db
       - MYSQL_PASSWORD=${MYSQL_PASSWORD}
@@ -48,6 +51,12 @@ services:
       - PHP_MEMORY_LIMIT=${PHP_MEMORY_LIMIT}
       - PHP_UPLOAD_LIMIT=${PHP_UPLOAD_LIMIT}
       - APACHE_BODY_LIMIT=0
+      # Atrás do tailscale serve (HTTPS na porta 20210): links e redirecionamentos com a URL do tailnet.
+      # O proxy chega pelo gateway da rede do podman (10.89.x.1), por isso ele é um proxy confiável.
+      - OVERWRITEPROTOCOL=https
+      - OVERWRITEHOST=srv01.tail5569e.ts.net:20210
+      - OVERWRITECLIURL=https://srv01.tail5569e.ts.net:20210
+      - TRUSTED_PROXIES=10.89.0.0/16
 
   cron:
     build: /opt/nextcloud

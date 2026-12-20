@@ -4,7 +4,8 @@ services:
     container_name: onlyoffice
     restart: always
     ports:
-      - "8082:80"
+      # Só localhost: o acesso é por HTTPS no tailnet (tailscale serve, ver PORTS.md)
+      - "127.0.0.1:20220:80"
     environment:
       - JWT_ENABLED=true
       - JWT_SECRET=cca697ad3b1abd90802d25d9395b8cabb01ffa0fe9128c01701df58e4a7c5097

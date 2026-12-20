@@ -5,6 +5,8 @@ set -u
 mkdir -p "$XDG_RUNTIME_DIR"
 chmod 700 "$XDG_RUNTIME_DIR"
 rm -f /tmp/.X99-lock /tmp/.X11-unix/X99
+# PID velho do PulseAudio sobrevive ao restart do container e o impede de subir
+rm -rf "$XDG_RUNTIME_DIR/pulse" /tmp/pulse-*
 
 Xvfb :99 -screen 0 1280x800x24 -nolisten tcp &
 
