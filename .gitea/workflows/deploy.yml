@@ -6,6 +6,12 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Com vários runners, dois pushes seguidos poderiam recriar os mesmos serviços ao mesmo
+# tempo: os deploys entram numa fila, um por vez, sem cancelar o que já está rodando.
+concurrency:
+  group: deploy-servicescontainers
+  cancel-in-progress: false
+
 jobs:
   validate:
     name: Validate YAML
