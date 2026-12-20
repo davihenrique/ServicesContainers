@@ -1,6 +1,8 @@
 #!/bin/sh
 # Sobe o httpd da página do guia, agenda a criação do login administrador e passa para o
 # SQL Server (processo principal do container).
+# Roda como root (user: root no compose) só para acertar o dono de /var/opt/mssql, a pasta
+# ./data do host: tudo o mais roda como o usuário mssql da imagem.
 set -eu
 
 # Confere a política de senha do SQL Server antes de subir: com senha fraca ele sai logo no
@@ -17,8 +19,27 @@ senha_forte() {
 senha_forte MSSQL_SA_PASSWORD "$MSSQL_SA_PASSWORD" || exit 1
 senha_forte MSSQL_PASSWORD "$MSSQL_PASSWORD" || exit 1
 
+# A pasta ./data do host nasce com dono root: o SQL Server só grava nela como mssql
+chown -R mssql:mssql /var/opt/mssql
+
+# Troca este shell pelo comando, rodando como mssql (setpriv vem no util-linux da imagem
+# Ubuntu; su como reserva). O ambiente (MSSQL_*, ACCEPT_EULA) é mantido.
+exec_como_mssql() {
+  export HOME=/var/opt/mssql
+  if command -v setpriv >/dev/null 2>&1; then
+    exec setpriv --reuid=mssql --regid=mssql --init-groups "$@"
+  fi
+  exec su -s /bin/sh -p mssql -c 'exec "$0" "$@"' "$@"
+}
+
+# Página com o login administrador preenchido (credenciais.awk). Vai para /tmp/www: a senha
+# fica só na memória/disco temporário do container, nunca na imagem nem no volume.
+rm -rf /tmp/www && mkdir -p /tmp/www
+busybox-static awk -f /credenciais.awk /www/index.html > /tmp/www/index.html
+
 # Porta 8080 do container -> 127.0.0.1:20520 no host (roda como o usuário mssql da imagem)
-busybox-static httpd -p 8080 -h /www
+# -u: depois do bind, o httpd deixa de ser root
+busybox-static httpd -p 8080 -h /tmp/www -u mssql
 
 # Cria o login $MSSQL_USER (sysadmin) ou, se já existe, atualiza a senha dele para a do secret.
 # Roda em segundo plano, esperando o SQL Server aceitar conexões. As senhas vão por variável
@@ -58,4 +79,4 @@ criar_login() {
 }
 criar_login &
 
-exec /opt/mssql/bin/sqlservr
+exec_como_mssql /opt/mssql/bin/sqlservr

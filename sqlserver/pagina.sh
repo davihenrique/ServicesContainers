@@ -27,6 +27,9 @@ cat <<'HTML'
   table { border-collapse: collapse; width: 100%; margin: 1em 0; }
   th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: left; vertical-align: top; }
   th { background: var(--code); }
+  .segredo { cursor: pointer; filter: blur(5px); transition: filter .15s; }
+  .segredo.visivel { filter: none; }
+  button { font: inherit; font-size: .85em; padding: 2px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--code); color: var(--fg); cursor: pointer; }
   blockquote { margin: 1em 0; padding: 0 1em; color: var(--muted); border-left: 4px solid var(--line); }
 </style>
 </head>

@@ -8,6 +8,9 @@ services:
     restart: unless-stopped
     # Repassa o SIGTERM ao sqlservr e ao httpd
     init: true
+    # Sobe como root só para o start.sh acertar o dono da pasta ./data; o SQL Server, o httpd
+    # e a página rodam como o usuário mssql (uid 10001) da imagem
+    user: root
     # Desligar com calma: o SQL Server faz checkpoint antes de sair
     stop_grace_period: 60s
     ports:
@@ -31,9 +34,6 @@ services:
       - MSSQL_USER=${MSSQL_USER:?defina MSSQL_USER no .env}
       - MSSQL_PASSWORD=${MSSQL_PASSWORD:?defina MSSQL_PASSWORD no .env}
     volumes:
-      # Volume nomeado: o SQL Server roda como o usuário mssql (uid 10001), e o podman
-      # cria o volume já com o dono certo. É isto que precisa de backup (ou um BACKUP DATABASE).
-      - sqlserver-data:/var/opt/mssql
-
-volumes:
-  sqlserver-data:
+      # Bancos, logs e configuração (/opt/sqlserver/data no servidor). É isto que precisa de
+      # backup (ou um BACKUP DATABASE). O start.sh passa o dono para o mssql a cada start.
+      - ./data:/var/opt/mssql:z

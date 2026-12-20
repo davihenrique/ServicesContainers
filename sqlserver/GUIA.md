@@ -8,13 +8,13 @@ Um servidor Microsoft SQL Server rodando no `srv01`, para usar em projetos e tes
 |---|---|
 | **Servidor** | `srv01.tail5569e.ts.net` |
 | **Porta** | `1433` (padrão) |
-| **Usuário** | o do secret `MSSQL_USER` no Gitea (administrador, `sysadmin`) |
-| **Senha** | a do secret `MSSQL_PASSWORD` no Gitea |
+| **Usuário** | @@USUARIO@@ (administrador, `sysadmin`) |
+| **Senha** | @@SENHA@@ |
 | **Autenticação** | SQL Server (usuário e senha), não Windows |
 | **Edição** | Developer (para desenvolvimento e testes) |
 | **Onde funciona** | só em aparelhos conectados ao **Tailscale** |
 
-O login administrador é criado pelo container, e a senha dele é atualizada para a do secret a cada start: para trocar, mude o secret e faça o deploy. O `sa` também existe, com a senha do secret `MSSQL_SA_PASSWORD`, mas é de uso interno do container.
+Clique na senha para mostrar. Usuário e senha vêm dos secrets `MSSQL_USER` e `MSSQL_PASSWORD` do Gitea: o login é criado pelo container, e a senha dele é atualizada para a do secret a cada start. Para trocar, mude o secret e faça o deploy. O `sa` também existe, com a senha do secret `MSSQL_SA_PASSWORD`, mas é de uso interno do container.
 
 > O banco não está aberto na internet nem na rede local: o acesso passa pelo Tailscale, que já criptografa a conexão. O certificado do SQL Server é autoassinado, então os clientes precisam de **TrustServerCertificate** (ou "Confiar no certificado do servidor") ligado.
 
@@ -92,17 +92,16 @@ console.log((await sql.query`SELECT GETDATE() AS agora`).recordset);
 
 ## Backup e restauração
 
-O arquivo é gravado dentro do container (`/var/opt/mssql/backup`). No servidor:
+O arquivo é gravado em `/var/opt/mssql/backup` no container, que é `/opt/sqlserver/data/backup` no servidor. No servidor:
 
 ```sh
-sudo podman exec sqlserver mkdir -p /var/opt/mssql/backup
+sudo podman exec -u mssql sqlserver mkdir -p /var/opt/mssql/backup
 sudo podman exec sqlserver sh -c \
   'SQLCMDPASSWORD="$MSSQL_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -S localhost -U "$MSSQL_USER" -C -Q "$1"' - \
   "BACKUP DATABASE meuapp TO DISK = '/var/opt/mssql/backup/meuapp.bak'"
-sudo podman cp sqlserver:/var/opt/mssql/backup/meuapp.bak .
 ```
 
-Para restaurar, copie o `.bak` para dentro e use `RESTORE DATABASE meuapp FROM DISK = '...'`.
+Para restaurar, coloque o `.bak` em `/opt/sqlserver/data/backup` e use `RESTORE DATABASE meuapp FROM DISK = '...'`.
 
 ## Problemas comuns
 
@@ -117,5 +116,5 @@ Para restaurar, copie o `.bak` para dentro e use `RESTORE DATABASE meuapp FROM D
 
 - **Servidor:** imagem oficial `mcr.microsoft.com/mssql/server:2025-latest` (`sqlserver/` no repo ServicesContainers).
 - **Portas:** banco em `127.0.0.1:1433` e esta página em `127.0.0.1:20520`, publicados no tailnet pelo `tailscale serve`: TCP puro na 1433 e HTTPS na 20520.
-- **Dados:** volume `sqlserver_sqlserver-data` do podman.
-- **Esta página:** gerada a partir do `sqlserver/GUIA.md` no build da imagem. Para mudar o texto, edite o arquivo e faça o deploy.
+- **Dados:** `/opt/sqlserver/data` no servidor.
+- **Esta página:** gerada a partir do `sqlserver/GUIA.md` no build da imagem. Para mudar o texto, edite o arquivo e faça o deploy. Usuário e senha são preenchidos a cada start do container, a partir do `.env` que o deploy grava com os secrets: não ficam no repo nem na imagem.
