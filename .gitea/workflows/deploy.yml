@@ -145,6 +145,15 @@ jobs:
           # Senha do sudo do davi: o botão Rodar Script da homepage roda os scripts como root
           ENV_HOMEPAGE: |
             SUDO_PASSWORD=${{ secrets.SUDO_PASSWORD }}
+          # Superusuário do PostgreSQL (criado só na primeira inicialização do banco)
+          ENV_POSTGRES: |
+            POSTGRES_USER=${{ secrets.POSTGRES_USER }}
+            POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }}
+          # SQL Server: senha do sa e o login administrador criado/atualizado a cada start
+          ENV_SQLSERVER: |
+            MSSQL_SA_PASSWORD=${{ secrets.MSSQL_SA_PASSWORD }}
+            MSSQL_USER=${{ secrets.MSSQL_USER }}
+            MSSQL_PASSWORD=${{ secrets.MSSQL_PASSWORD }}
           ENV_AUTOKUMA: |
             KUMA_USERNAME=${{ secrets.KUMA_USERNAME }}
             KUMA_PASSWORD=${{ secrets.KUMA_PASSWORD }}

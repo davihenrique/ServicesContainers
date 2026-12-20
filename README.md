@@ -43,6 +43,8 @@ Todas as portas ficam na faixa **20000–20999** e seguem o formato `20 C S P`:
 
 A faixa fica abaixo da faixa efêmera do Linux (32768–60999), usada pelo kernel nas conexões de saída, e longe das portas padrão de serviços conhecidos (8080, 3000, 1080...).
 
+**Exceção: bancos de dados.** PostgreSQL e SQL Server ficam nas portas padrão (5432 e 1433), para os clientes e ferramentas funcionarem sem configurar porta. As páginas de guia deles seguem a faixa normal (`20CS0`).
+
 ### Acesso pelo Tailscale (HTTPS)
 
 Cada container publica a porta **só em `127.0.0.1`**. O `tailscale serve` atende a mesma porta no IP do tailnet, com HTTPS e o certificado do próprio Tailscale:
@@ -73,6 +75,7 @@ tailscale serve status
 | 2 | Arquivos e documentos |
 | 3 | Downloads |
 | 4 | Rede |
+| 5 | Bancos de dados |
 | 9 | Infra, segurança e monitoramento |
 
 ### Mapa
@@ -92,6 +95,10 @@ tailscale serve status
 | 20311 | tcp/udp público | qbittorrent | 20311 | Torrent (igual ao `Session\Port`) |
 | 20410 | TCP tailnet | socks5-proxy | 1080 | SOCKS5 |
 | 20411 | HTTPS tailnet | socks5-proxy | 8080 | Guia de uso do proxy (gerado de `proxy/GUIA.md`) |
+| 5432 | TCP tailnet | postgres | 5432 | PostgreSQL (porta padrão) |
+| 20510 | HTTPS tailnet | postgres | 8080 | Guia de conexão do PostgreSQL (gerado de `postgres/GUIA.md`) |
+| 1433 | TCP tailnet | sqlserver | 1433 | SQL Server (porta padrão) |
+| 20520 | HTTPS tailnet | sqlserver | 8080 | Guia de conexão do SQL Server (gerado de `sqlserver/GUIA.md`) |
 | 20910 | HTTPS tailnet | uptime-kuma | 3001 | Web |
 | 20920 | HTTPS tailnet | vaultwarden | 80 | Cofre de senhas |
 | 20930 | HTTPS tailnet | Cockpit (do host, fora do repo) | 9090 | Administração do servidor, com o certificado do Tailscale |

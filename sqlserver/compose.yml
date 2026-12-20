@@ -1,0 +1,39 @@
+# SQL Server na porta padrão (1433), com uma página de guia de conexão gerada do GUIA.md
+# (ver Dockerfile e start.sh).
+services:
+  sqlserver:
+    build: .
+    image: localhost/sqlserver-srv01:latest
+    container_name: sqlserver
+    restart: unless-stopped
+    # Repassa o SIGTERM ao sqlservr e ao httpd
+    init: true
+    # Desligar com calma: o SQL Server faz checkpoint antes de sair
+    stop_grace_period: 60s
+    ports:
+      # Só localhost: o acesso é por TCP no tailnet (tailscale serve --tcp, ver README.md)
+      - "127.0.0.1:1433:1433"
+      # Guia de conexão: HTTPS no tailnet (tailscale serve, ver README.md)
+      - "127.0.0.1:20520:8080"
+    environment:
+      - TZ=America/Sao_Paulo
+      - ACCEPT_EULA=Y
+      # Developer: todos os recursos, sem custo, mas só para desenvolvimento e testes.
+      # Para uso "de produção" sem licença, troque por Express (limite de 10 GB por banco).
+      - MSSQL_PID=Developer
+      # Do .env, gerado pelo deploy a partir do secret MSSQL_SA_PASSWORD do Gitea.
+      # Precisa ser forte (8+ caracteres, com 3 de: maiúscula, minúscula, número, símbolo),
+      # senão o SQL Server não sobe. Só vale na criação: depois, troque com ALTER LOGIN sa.
+      - MSSQL_SA_PASSWORD=${MSSQL_SA_PASSWORD:?defina MSSQL_SA_PASSWORD no .env}
+      # Login administrador (sysadmin) para usar no lugar do sa: o start.sh cria o login, ou
+      # atualiza a senha dele, a cada start. Do .env, secrets MSSQL_USER e MSSQL_PASSWORD.
+      # A senha segue a mesma regra de complexidade da senha do sa.
+      - MSSQL_USER=${MSSQL_USER:?defina MSSQL_USER no .env}
+      - MSSQL_PASSWORD=${MSSQL_PASSWORD:?defina MSSQL_PASSWORD no .env}
+    volumes:
+      # Volume nomeado: o SQL Server roda como o usuário mssql (uid 10001), e o podman
+      # cria o volume já com o dono certo. É isto que precisa de backup (ou um BACKUP DATABASE).
+      - sqlserver-data:/var/opt/mssql
+
+volumes:
+  sqlserver-data:

@@ -81,6 +81,26 @@
       ]
     },
     {
+      "id": "bancos",
+      "title": "Bancos de dados",
+      "items": [
+        {
+          "id": "postgres",
+          "title": "PostgreSQL",
+          "description": "Guia de conexão (porta 5432)",
+          "icon": "postgres",
+          "url": "https://srv01.tail5569e.ts.net:20510"
+        },
+        {
+          "id": "sqlserver",
+          "title": "SQL Server",
+          "description": "Guia de conexão (porta 1433)",
+          "icon": "microsoft-sql-server",
+          "url": "https://srv01.tail5569e.ts.net:20520"
+        }
+      ]
+    },
+    {
       "id": "vms",
       "title": "VMs",
       "items": [

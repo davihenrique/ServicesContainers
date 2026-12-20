@@ -1,0 +1,28 @@
+# PostgreSQL na porta padrão (5432), com uma página de guia de conexão gerada do GUIA.md
+# (ver Dockerfile e start.sh).
+services:
+  postgres:
+    build: .
+    image: localhost/postgres-srv01:latest
+    container_name: postgres
+    restart: unless-stopped
+    # Repassa o SIGTERM ao postgres e ao httpd
+    init: true
+    # Desligar com calma: o postgres faz checkpoint antes de sair
+    stop_grace_period: 60s
+    ports:
+      # Só localhost: o acesso é por TCP no tailnet (tailscale serve --tcp, ver README.md)
+      - "127.0.0.1:5432:5432"
+      # Guia de conexão: HTTPS no tailnet (tailscale serve, ver README.md)
+      - "127.0.0.1:20510:8080"
+    environment:
+      - TZ=America/Sao_Paulo
+      # Superusuário: do .env, gerado pelo deploy a partir dos secrets POSTGRES_USER e
+      # POSTGRES_PASSWORD do Gitea. Só valem na criação do banco (pasta data vazia): depois,
+      # troque a senha com ALTER USER <usuário> PASSWORD '...'.
+      - POSTGRES_USER=${POSTGRES_USER:?defina POSTGRES_USER no .env}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+    volumes:
+      # Postgres 18+: monta a pasta acima do PGDATA (/var/lib/postgresql/18/docker).
+      # É isto que precisa de backup (ou um pg_dumpall).
+      - ./data:/var/lib/postgresql:z
