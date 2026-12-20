@@ -17,3 +17,5 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 # scripts de /docker-entrypoint.d como root antes do nginx: este passa a pasta para o
 # usuário dos workers, que gravam o arquivo.
 COPY --chmod=755 10-user-dir.sh /docker-entrypoint.d/10-user-dir.sh
+# Login do player de música no Navidrome (token gerado a cada start, ver o script)
+COPY --chmod=755 20-navidrome-auth.sh /docker-entrypoint.d/20-navidrome-auth.sh

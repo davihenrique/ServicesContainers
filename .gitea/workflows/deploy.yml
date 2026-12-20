@@ -143,8 +143,11 @@ jobs:
           ENV_SPOTIFY: |
             VNC_PASSWORD=${{ secrets.SPOTIFY_VNC_PASSWORD }}
           # Senha do sudo do davi: o botão Rodar Script da homepage roda os scripts como root
+          # Usuário do Navidrome do player de música da homepage (de preferência sem admin)
           ENV_HOMEPAGE: |
             SUDO_PASSWORD=${{ secrets.SUDO_PASSWORD }}
+            NAVIDROME_USER=${{ secrets.NAVIDROME_USER }}
+            NAVIDROME_PASSWORD=${{ secrets.NAVIDROME_PASSWORD }}
           # Superusuário do PostgreSQL (criado só na primeira inicialização do banco)
           ENV_POSTGRES: |
             POSTGRES_USER=${{ secrets.POSTGRES_USER }}

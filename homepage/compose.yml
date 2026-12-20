@@ -11,6 +11,12 @@ services:
     # do host) e escuta só em 127.0.0.1:20010. O acesso é por https://srv01.tail5569e.ts.net
     # (tailscale serve na 443, ver README.md).
     network_mode: host
+    environment:
+      # Player de música: usuário do Navidrome que o nginx usa em /api/music/ (ver
+      # 20-navidrome-auth.sh). Do .env, secrets NAVIDROME_USER e NAVIDROME_PASSWORD do Gitea.
+      # Só estas variáveis entram no container: o SUDO_PASSWORD do .env fica de fora.
+      - NAVIDROME_USER=${NAVIDROME_USER:-}
+      - NAVIDROME_PASSWORD=${NAVIDROME_PASSWORD:-}
     volumes:
       # A pasta inteira, não arquivos soltos: o deploy troca o services.json e os ícones por
       # arquivos novos, e um bind mount de arquivo continuaria vendo o antigo. O nginx só
