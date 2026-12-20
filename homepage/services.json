@@ -3,8 +3,8 @@
   "title": "srv01",
   "sections": [
     {
-      "id": "podmans",
-      "title": "Podmans",
+      "id": "containers",
+      "title": "Containers",
       "items": [
         {
           "id": "nextcloud",
