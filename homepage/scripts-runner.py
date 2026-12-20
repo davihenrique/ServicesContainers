@@ -9,8 +9,9 @@ script a cada conexao, com o socket na entrada e na saida. O nginx da homepage r
   POST /run/<nome>  roda o script (corpo JSON {"args": "texto"}) e devolve a saida aos
                     poucos, em texto. A ultima linha e o marcador [[homepage-exit:<codigo>]].
 
-Os scripts rodam como root (sudo -n bash <script>), com a entrada vazia: um script que
-pergunta algo recebe fim de arquivo. Os argumentos sao separados como no shell (aspas
+Os scripts rodam como root (sudo bash <script>), com a senha do sudo de /opt/homepage/.env
+(SUDO_PASSWORD, secret do Gitea) ou sem senha, se o .env nao tiver. A entrada do script
+e vazia: um script que pergunta algo recebe fim de arquivo. Os argumentos sao separados como no shell (aspas
 valem), mas nao passam por um shell. Um script por vez: com outro rodando, a resposta e 409.
 Se a pagina fechar no meio, o script continua ate o fim; a saida vai para o journal.
 """
@@ -24,6 +25,9 @@ import subprocess
 import sys
 
 SCRIPTS_DIR = "/opt/homepage/scripts"
+# SUDO_PASSWORD, do secret do Gitea (bloco ENV_HOMEPAGE do deploy.yml). Sem ele, o sudo
+# precisa ser sem senha.
+ENV_FILE = "/opt/homepage/.env"
 LOCK_FILE = "/opt/homepage/.scripts.lock"
 NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*\.sh$")
 EXIT_MARK = "[[homepage-exit:{}]]"
@@ -111,6 +115,18 @@ def list_scripts():
     ]
 
 
+def sudo_password():
+    try:
+        with open(ENV_FILE) as f:
+            for line in f:
+                key, _, value = line.rstrip("\n").partition("=")
+                if key.strip() == "SUDO_PASSWORD" and value:
+                    return value
+    except OSError:
+        pass
+    return None
+
+
 def run(name, headers, body):
     if not NAME_RE.match(name) or not os.path.isfile(os.path.join(SCRIPTS_DIR, name)):
         respond("404 Not Found", json.dumps({"error": f"Script {name} não encontrado."}))
@@ -137,13 +153,23 @@ def run(name, headers, body):
         b"HTTP/1.0 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\n"
         b"Cache-Control: no-store\r\nX-Accel-Buffering: no\r\nConnection: close\r\n\r\n"
     )
-    cmd = ["sudo", "-n", "/bin/bash", os.path.join(SCRIPTS_DIR, name), *args]
-    print(f"homepage-scripts: {shlex.join(cmd)}", file=sys.stderr, flush=True)
+    script = ["/bin/bash", os.path.join(SCRIPTS_DIR, name), *args]
+    password = sudo_password()
+    # Com senha: -S le a senha da entrada, e -k ignora o cache do sudo, para a senha nunca
+    # sobrar na entrada do script. Depois dela, a entrada fecha (o script recebe fim de arquivo).
+    sudo = ["sudo", "-k", "-S", "-p", ""] if password else ["sudo", "-n"]
+    print(f"homepage-scripts: {shlex.join(sudo + script)}", file=sys.stderr, flush=True)
     env = dict(os.environ, LANG="C.UTF-8", TERM="dumb")
     proc = subprocess.Popen(
-        cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-        cwd=SCRIPTS_DIR, env=env,
+        sudo + script, stdin=subprocess.PIPE if password else subprocess.DEVNULL,
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=SCRIPTS_DIR, env=env,
     )
+    if password:
+        try:
+            proc.stdin.write((password + "\n").encode())
+        except OSError:
+            pass
+        proc.stdin.close()
     while True:
         chunk = os.read(proc.stdout.fileno(), 4096)
         if not chunk:
