@@ -17,10 +17,12 @@
 : "${SSH_USER:?SSH_USER is not set}"
 : "${SSH_PRIVATE_KEY:?SSH_PRIVATE_KEY is not set}"
 
-# Only plain relative paths go to the server (no "..", no absolute paths, no odd characters)
+# Only plain relative paths go to the server (no "..", no absolute paths, no odd characters).
+# "@" is allowed: systemd template units need it (e.g. homepage-stats@.service), and it has
+# no special meaning to the shell.
 for file in $FILES $DELETE $REMOVED $ENV_CHANGED; do
   case "$file" in
-    /* | *..* | *[!A-Za-z0-9._/-]*)
+    /* | *..* | *[!A-Za-z0-9._/@-]*)
       echo "Unsafe path, aborting: $file" >&2
       exit 1
       ;;
