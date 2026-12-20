@@ -114,19 +114,6 @@
           "url": "https://vm-deploy:9090"
         }
       ]
-    },
-    {
-      "id": "externos",
-      "title": "Links Externos",
-      "items": [
-        {
-          "id": "tailscale",
-          "title": "Tailscale",
-          "description": "Painel da rede Tailscale",
-          "icon": "tailscale",
-          "url": "https://console.tailscale.com/admin/machines"
-        }
-      ]
     }
   ]
 }
