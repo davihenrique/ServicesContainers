@@ -19,7 +19,7 @@
           "title": "Gitea",
           "description": "Repositorios Git e CI",
           "icon": "gitea",
-          "port": "20940",
+          "url": "https://srv01.tail5569e.ts.net:20940",
           "monitor": "20"
         },
         {
