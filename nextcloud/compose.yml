@@ -27,7 +27,7 @@ services:
     container_name: nextcloud-app
     restart: always
     ports:
-      # Só localhost: o acesso é por HTTPS no tailnet (tailscale serve, ver PORTS.md)
+      # Só localhost: o acesso é por HTTPS no tailnet (tailscale serve, ver README.md)
       - "127.0.0.1:20210:80"
     # "office": rede compartilhada com o OnlyOffice (ver onlyoffice/compose.yml)
     networks:

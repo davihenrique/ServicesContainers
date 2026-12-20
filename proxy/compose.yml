@@ -4,7 +4,7 @@ services:
     container_name: socks5-proxy
     restart: unless-stopped
     ports:
-      # Só localhost: o acesso é por TCP no tailnet (tailscale serve --tcp, ver PORTS.md)
+      # Só localhost: o acesso é por TCP no tailnet (tailscale serve --tcp, ver README.md)
       - "127.0.0.1:20410:1080"
     # "$$" é o escape do compose para um "$" literal, que só deve ser expandido pelo sh do container.
     command:

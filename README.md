@@ -1,4 +1,25 @@
-# Portas
+# ServicesContainers
+
+Serviços do servidor `srv01` (Fedora, podman rootful), cada um numa pasta com seu `compose.yml`.
+
+## Deploy
+
+Todo push em `main` dispara `.gitea/workflows/deploy.yml`:
+
+- **Arquivos:** os que mudaram dentro de uma pasta de serviço vão para `/opt/<serviço>/` no servidor. Pastas apagadas do repo vão para `/opt/.trash/`.
+- **Raiz:** `services.json` vai para `/opt/services.json`. Os demais arquivos da raiz, como este README, não vão para o servidor.
+- **Secrets:** cada serviço com secrets tem um bloco `ENV_<SERVIÇO>` no workflow, que vira o `.env` da pasta dele no servidor. Se faltar um secret, nenhum `.env` é gravado.
+- **Reinício:** os serviços com arquivos ou `.env` alterados são recriados (`podman compose down` e `up -d --build`). Uma mudança só em comentário também recria o serviço.
+
+## services.json
+
+Lista de serviços exibida pela homepage (repo HomePageServer), montada no container dela a partir de `/opt/services.json`. O campo `monitor` é o ID do monitor no Uptime Kuma, que precisa estar na status page `home`.
+
+## Uptime Kuma (AutoKuma)
+
+Os monitores, a notificação do Telegram e o host Docker do Uptime Kuma ficam em `autokuma/monitors/`, um arquivo por entidade. O AutoKuma os cria ou atualiza no Kuma, e remove o monitor quando o arquivo sai do repo. Status pages, usuários e configurações gerais continuam na interface do Kuma.
+
+## Portas
 
 Todas as portas ficam na faixa **20000–20999** e seguem o formato `20 C S P`:
 
@@ -8,7 +29,7 @@ Todas as portas ficam na faixa **20000–20999** e seguem o formato `20 C S P`:
 
 A faixa fica abaixo da faixa efêmera do Linux (32768–60999), usada pelo kernel nas conexões de saída, e longe das portas padrão de serviços conhecidos (8080, 3000, 1080...).
 
-## Acesso pelo Tailscale (HTTPS)
+### Acesso pelo Tailscale (HTTPS)
 
 Cada container publica a porta **só em `127.0.0.1`**. O `tailscale serve` atende a mesma porta no IP do tailnet, com HTTPS e o certificado do próprio Tailscale:
 
@@ -29,20 +50,22 @@ A configuração do serve e do firewalld fica no servidor (feita uma vez). Para 
 tailscale serve status
 ```
 
-## Categorias
+### Categorias
 
 | C | Categoria |
 |---|-----------|
+| 0 | Entrada |
 | 1 | Mídia |
 | 2 | Arquivos e documentos |
 | 3 | Downloads |
 | 4 | Rede |
 | 9 | Infra, segurança e monitoramento |
 
-## Mapa
+### Mapa
 
 | Porta | Acesso | Serviço | Container | Uso |
 |-------|--------|---------|-----------|-----|
+| 20010 | HTTPS tailnet, porta **443** | homepage (repo HomePageServer) | 80 | Página inicial: `https://srv01.tail5569e.ts.net` |
 | 20110 | HTTPS tailnet | jellyfin | 8096 | Web/API |
 | 20120 | HTTPS tailnet | navidrome | 4533 | Web/API (Subsonic) |
 | 20130 | HTTPS tailnet | immich | 2283 | Web/API |
@@ -55,7 +78,7 @@ tailscale serve status
 | 20910 | HTTPS tailnet | uptime-kuma | 3001 | Web |
 | 20920 | HTTPS tailnet | vaultwarden | 80 | Cofre de senhas |
 
-## Serviço novo
+### Serviço novo
 
 1. Escolha a categoria e pegue o próximo `S` livre dela.
 2. Publique no compose como `"127.0.0.1:20CS0:<porta do container>"` (extras em `20CS1`, `20CS2`...).
@@ -65,4 +88,4 @@ tailscale serve status
    sudo firewall-cmd --permanent --add-port=20CS0/tcp && sudo firewall-cmd --reload
    ```
    Para um protocolo que não é HTTP, use `--tcp=20CS0 tcp://127.0.0.1:20CS0`.
-4. Atualize a tabela acima.
+4. Atualize a tabela acima e, se ele tiver interface web, o `services.json`.

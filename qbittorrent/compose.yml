@@ -13,7 +13,7 @@ services:
       - QBT_WEBUI_USERNAME=${QBT_WEBUI_USERNAME:-}
       - QBT_WEBUI_PASSWORD=${QBT_WEBUI_PASSWORD:-}
     ports:
-      # Só localhost: o acesso é por HTTPS no tailnet (tailscale serve, ver PORTS.md)
+      # Só localhost: o acesso é por HTTPS no tailnet (tailscale serve, ver README.md)
       - "127.0.0.1:20310:20310"
       # Torrent: aberta para a internet (os peers precisam conectar), igual ao Session\Port
       - "20311:20311/tcp"

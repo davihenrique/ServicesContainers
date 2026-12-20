@@ -7,7 +7,7 @@ services:
     # vindas da tailscale0), o host sim. Assim os monitores testam https://srv01.<tailnet>.ts.net:<porta>.
     network_mode: host
     environment:
-      # Só localhost: o acesso é por HTTPS no tailnet (tailscale serve, ver PORTS.md)
+      # Só localhost: o acesso é por HTTPS no tailnet (tailscale serve, ver README.md)
       - UPTIME_KUMA_HOST=127.0.0.1
       - UPTIME_KUMA_PORT=20910
     # Sem isso o SELinux (container_t) bloqueia o acesso ao socket do podman do host,

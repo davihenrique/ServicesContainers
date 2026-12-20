@@ -4,7 +4,7 @@ services:
     container_name: jellyfin
     restart: always
     ports:
-      # Só localhost: o acesso é por HTTPS no tailnet (tailscale serve, ver PORTS.md)
+      # Só localhost: o acesso é por HTTPS no tailnet (tailscale serve, ver README.md)
       - "127.0.0.1:20110:8096"
     dns:
       - 1.1.1.1

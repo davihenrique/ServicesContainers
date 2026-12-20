@@ -14,7 +14,7 @@ services:
     shm_size: 512m
     mem_limit: 2g
     ports:
-      # Só localhost: o acesso é por HTTPS no tailnet (tailscale serve, ver PORTS.md)
+      # Só localhost: o acesso é por HTTPS no tailnet (tailscale serve, ver README.md)
       - "127.0.0.1:20140:6080"
     environment:
       # Senha do noVNC (o VNC so usa os 8 primeiros caracteres). Obrigatoria: a porta fica aberta.

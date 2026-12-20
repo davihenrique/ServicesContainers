@@ -23,7 +23,7 @@ services:
     env_file:
       - .env
     ports:
-      # Só localhost: o acesso é por HTTPS no tailnet (tailscale serve, ver PORTS.md)
+      # Só localhost: o acesso é por HTTPS no tailnet (tailscale serve, ver README.md)
       - '127.0.0.1:20130:2283'
     depends_on:
       - redis
