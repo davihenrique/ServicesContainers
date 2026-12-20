@@ -25,6 +25,8 @@ O `services.json` e os ícones são montados no container e servidos em `/data/s
 
 O `services.json` daqui é a lista **padrão**. Quando a lista é editada pela página (botão Editar), o nginx grava `/opt/homepage/user/services-user.json`, e a página passa a usar esse arquivo. Ele fica fora do repo, e o deploy nunca toca nele. **Restaurar padrão**, na página, apaga o arquivo.
 
+O botão **Rodar Script**, na página, lista os scripts de `homepage/scripts/` (no servidor, `/opt/homepage/scripts`) e roda o escolhido, mostrando a saída ao vivo. Quem roda é o `homepage/scripts-runner.py`, do mesmo jeito que o `stats.py`: o systemd do `davi` escuta `127.0.0.1:20012` (`homepage/systemd/homepage-scripts.socket`), e o nginx repassa `/api/scripts/`. Cada script roda como root (`sudo -n bash <script>`), então o `davi` precisa de sudo sem senha. A entrada do script é vazia: script que pergunta algo precisa de uma opção para não perguntar (por exemplo, `-y`), passada no campo Argumentos. Roda um script por vez, e fechar a página não interrompe o script. A descrição na lista é o primeiro parágrafo de comentários do script, logo depois do `#!`. A saída também fica no journal: `journalctl --user -u 'homepage-scripts@*'`.
+
 O widget de recursos do srv01 (CPU, RAM, discos, temperatura) vem do `homepage/stats.py`. Ele não fica rodando: o systemd do `davi` escuta `127.0.0.1:20011` (`homepage/systemd/homepage-stats.socket`) e roda o script uma vez a cada pedido da página, que o nginx repassa de `/data/stats.json`. Sem a página aberta, nada roda. O `update.sh` instala e ativa essas unidades.
 
 ## Uptime Kuma (AutoKuma)
@@ -79,6 +81,7 @@ tailscale serve status
 |-------|--------|---------|-----------|-----|
 | 20010 | HTTPS tailnet, porta **443** | homepage | 20010 (rede host) | Página inicial: `https://srv01.tail5569e.ts.net` |
 | 20011 | só localhost | homepage (systemd do `davi`) | — | Recursos do srv01 para o widget, sob demanda (`homepage/stats.py`) |
+| 20012 | só localhost | homepage (systemd do `davi`) | — | Botão Rodar Script, sob demanda (`homepage/scripts-runner.py`) |
 | 20110 | HTTPS tailnet | jellyfin | 8096 | Web/API |
 | 20120 | HTTPS tailnet | navidrome | 4533 | Web/API (Subsonic) |
 | 20130 | HTTPS tailnet | immich | 2283 | Web/API |

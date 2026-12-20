@@ -1,0 +1,14 @@
+# Uma execução por conexão: a resposta HTTP (lista ou saída do script) sai direto no
+# socket. A saída dos scripts também fica no journal:
+#   journalctl --user -u 'homepage-scripts@*'
+[Unit]
+Description=Scripts do srv01 pela homepage (um pedido)
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/homepage/scripts-runner.py
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+# Um script travado não segura o runner para sempre. Fechar a página não interrompe o
+# script: o runner segue até ele terminar.
+RuntimeMaxSec=2h

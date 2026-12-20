@@ -1,0 +1,14 @@
+# Botão Rodar Script da homepage, sob demanda: o systemd escuta esta porta e, a cada
+# conexão (o nginx da homepage repassa /api/scripts/), roda o scripts-runner.py uma vez
+# (homepage-scripts@.service). Sem pedido, nada roda.
+# Instalado pelo update.sh em ~/.config/systemd/user/ do davi.
+[Unit]
+Description=Scripts do srv01 pela homepage (sob demanda)
+
+[Socket]
+ListenStream=127.0.0.1:20012
+Accept=yes
+MaxConnections=4
+
+[Install]
+WantedBy=sockets.target
