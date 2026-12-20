@@ -89,14 +89,16 @@
           "title": "PostgreSQL",
           "description": "Guia de conexão (porta 5432)",
           "icon": "postgres",
-          "url": "https://srv01.tail5569e.ts.net:20510"
+          "url": "https://srv01.tail5569e.ts.net:20510",
+          "monitor": "31"
         },
         {
           "id": "sqlserver",
           "title": "SQL Server",
           "description": "Guia de conexão (porta 1433)",
           "icon": "microsoft-sql-server",
-          "url": "https://srv01.tail5569e.ts.net:20520"
+          "url": "https://srv01.tail5569e.ts.net:20520",
+          "monitor": "32"
         }
       ]
     },
