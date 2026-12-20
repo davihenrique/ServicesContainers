@@ -27,6 +27,14 @@ else
 fi
 echo "HomePageServer: $(git -C src log -1 --format='%h %s')"
 
+# Widget de recursos: o systemd do usuário roda o stats.py sob demanda (ver systemd/).
+# Idempotente: copia as unidades e garante o socket escutando.
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+mkdir -p "$HOME/.config/systemd/user"
+cp systemd/homepage-stats.socket systemd/homepage-stats@.service "$HOME/.config/systemd/user/"
+systemctl --user daemon-reload
+systemctl --user enable --now homepage-stats.socket
+
 # Pasta da lista editada pela página: não está no repo, e o compose não a cria sozinho
 mkdir -p user
 

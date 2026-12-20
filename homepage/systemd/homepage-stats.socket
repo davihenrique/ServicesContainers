@@ -1,0 +1,15 @@
+# Recursos do srv01 para o widget da homepage, sob demanda: o systemd escuta esta porta e,
+# a cada conexão (o nginx da homepage, quando a página está aberta), roda o stats.py uma
+# vez (homepage-stats@.service). Sem a página aberta, nada roda.
+# Instalado pelo update.sh em ~/.config/systemd/user/ do davi.
+[Unit]
+Description=Recursos do srv01 para a homepage (sob demanda)
+
+[Socket]
+ListenStream=127.0.0.1:20011
+Accept=yes
+# Várias abas ao mesmo tempo: no máximo 4 execuções em paralelo
+MaxConnections=4
+
+[Install]
+WantedBy=sockets.target

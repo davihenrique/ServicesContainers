@@ -1,0 +1,9 @@
+# Uma execução por conexão: a resposta HTTP sai direto no socket.
+[Unit]
+Description=Recursos do srv01 para a homepage (uma leitura)
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/homepage/stats.py
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal

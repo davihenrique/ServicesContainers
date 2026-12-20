@@ -24,6 +24,8 @@ O `services.json` e os ícones são montados no container e servidos em `/data/s
 
 O `services.json` daqui é a lista **padrão**. Quando a lista é editada pela página (botão Editar), o nginx grava `/opt/homepage/user/services-user.json`, e a página passa a usar esse arquivo. Ele fica fora do repo, e o deploy nunca toca nele. **Restaurar padrão**, na página, apaga o arquivo.
 
+O widget de recursos do srv01 (CPU, RAM, discos, temperatura) vem do `homepage/stats.py`. Ele não fica rodando: o systemd do `davi` escuta `127.0.0.1:20011` (`homepage/systemd/homepage-stats.socket`) e roda o script uma vez a cada pedido da página, que o nginx repassa de `/data/stats.json`. Sem a página aberta, nada roda. O `update.sh` instala e ativa essas unidades.
+
 ## Uptime Kuma (AutoKuma)
 
 Os monitores, a notificação do Telegram e o host Docker do Uptime Kuma ficam em `autokuma/monitors/`, um arquivo por entidade. O AutoKuma os cria ou atualiza no Kuma, e remove o monitor quando o arquivo sai do repo. Status pages, usuários e configurações gerais continuam na interface do Kuma.
@@ -75,6 +77,7 @@ tailscale serve status
 | Porta | Acesso | Serviço | Container | Uso |
 |-------|--------|---------|-----------|-----|
 | 20010 | HTTPS tailnet, porta **443** | homepage | 20010 (rede host) | Página inicial: `https://srv01.tail5569e.ts.net` |
+| 20011 | só localhost | homepage (systemd do `davi`) | — | Recursos do srv01 para o widget, sob demanda (`homepage/stats.py`) |
 | 20110 | HTTPS tailnet | jellyfin | 8096 | Web/API |
 | 20120 | HTTPS tailnet | navidrome | 4533 | Web/API (Subsonic) |
 | 20130 | HTTPS tailnet | immich | 2283 | Web/API |
