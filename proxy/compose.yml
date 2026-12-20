@@ -1,17 +1,14 @@
+# Proxy SOCKS5 (Dante) com uma página de guia de uso, gerada do GUIA.md (ver Dockerfile e start.sh).
 services:
   socks5-proxy:
-    image: docker.io/library/alpine:latest
+    build: .
+    image: localhost/socks5-proxy:latest
     container_name: socks5-proxy
     restart: unless-stopped
+    # Repassa o SIGTERM ao sockd e ao httpd (senão o stop espera 10 s e mata na força)
+    init: true
     ports:
       # Só localhost: o acesso é por TCP no tailnet (tailscale serve --tcp, ver README.md)
       - "127.0.0.1:20410:1080"
-    # "$$" é o escape do compose para um "$" literal, que só deve ser expandido pelo sh do container.
-    command:
-      - sh
-      - -c
-      - |
-        apk add --no-cache dante-server &&
-        INTF=$$(ip route show | awk '/default/ {print $$5}') &&
-        printf 'logoutput: stderr\ninternal: 0.0.0.0 port = 1080\nexternal: %s\nmethod: none\nclient pass { from: 0.0.0.0/0 to: 0.0.0.0/0 }\nsocks pass { from: 0.0.0.0/0 to: 0.0.0.0/0 }\n' "$$INTF" > /etc/sockd.conf &&
-        exec sockd
+      # Guia de uso: HTTPS no tailnet (tailscale serve, ver README.md)
+      - "127.0.0.1:20411:8080"

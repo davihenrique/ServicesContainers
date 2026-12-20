@@ -75,6 +75,7 @@ tailscale serve status
 | 20310 | HTTPS tailnet | qbittorrent | 20310 | WebUI (precisa ser igual dentro e fora) |
 | 20311 | tcp/udp público | qbittorrent | 20311 | Torrent (igual ao `Session\Port`) |
 | 20410 | TCP tailnet | socks5-proxy | 1080 | SOCKS5 |
+| 20411 | HTTPS tailnet | socks5-proxy | 8080 | Guia de uso do proxy (gerado de `proxy/GUIA.md`) |
 | 20910 | HTTPS tailnet | uptime-kuma | 3001 | Web |
 | 20920 | HTTPS tailnet | vaultwarden | 80 | Cofre de senhas |
 

@@ -63,6 +63,13 @@
       "description": "Cofre de senhas",
       "icon": "vaultwarden-light",
       "monitor": "29"
+    },
+    {
+      "id": "10",
+      "title": "Proxy SOCKS5",
+      "url": "https://srv01.tail5569e.ts.net:20411",
+      "description": "Guia de uso do proxy",
+      "monitor": "27"
     }
   ],
   "vms": [
