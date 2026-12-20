@@ -7,13 +7,20 @@ Serviços do servidor `srv01` (Fedora, podman rootful), cada um numa pasta com s
 Todo push em `main` dispara `.gitea/workflows/deploy.yml`:
 
 - **Arquivos:** os que mudaram dentro de uma pasta de serviço vão para `/opt/<serviço>/` no servidor. Pastas apagadas do repo vão para `/opt/.trash/`.
-- **Raiz:** `services.json` vai para `/opt/services.json`. Os demais arquivos da raiz, como este README, não vão para o servidor.
+- **Raiz:** os arquivos da raiz, como este README, não vão para o servidor.
 - **Secrets:** cada serviço com secrets tem um bloco `ENV_<SERVIÇO>` no workflow, que vira o `.env` da pasta dele no servidor. Se faltar um secret, nenhum `.env` é gravado.
-- **Reinício:** os serviços com arquivos ou `.env` alterados são recriados (`podman compose down` e `up -d --build`). Uma mudança só em comentário também recria o serviço.
+- **Reinício:** os serviços com arquivos ou `.env` alterados são recriados (`podman compose down` e `up -d --build`). Uma mudança só em comentário também recria o serviço. Um serviço com `update.sh` na pasta roda esse script no lugar do `down`/`up`.
 
-## services.json
+## Homepage
 
-Lista de serviços exibida pela homepage (repo HomePageServer), montada no container dela a partir de `/opt/services.json`. O campo `monitor` é o ID do monitor no Uptime Kuma, que precisa estar na status page `home`.
+A página inicial (`https://srv01.tail5569e.ts.net`) é dividida entre dois repos:
+
+- **ServicesContainers**, pasta `homepage/`: o container (`compose.yml`, `Dockerfile`, `nginx.conf`, `update.sh`), a lista de serviços (`services.json`) e os ícones (`imgs/*.svg`).
+- **HomePageServer**: o código da aplicação (Angular).
+
+Um push em qualquer um dos dois roda o `/opt/homepage/update.sh` no servidor. Ele clona ou atualiza o HomePageServer (branch `main`) em `/opt/homepage/src`, constrói a imagem e só troca o container se o build passar. O clone usa a chave `~/.ssh/homepage_clone` do `davi`, cadastrada como Deploy Key, somente leitura, no repo GH/HomePageServer.
+
+O `services.json` e os ícones são montados no container e servidos em `/data/services.json` e `/data/icons/<nome>.svg`: a mudança aparece sem rebuild do Angular. No `services.json`, o campo `icon` é o nome do arquivo em `imgs/`, sem `.svg`, e o campo `monitor` é o ID do monitor no Uptime Kuma, que precisa estar na status page `home`.
 
 ## Uptime Kuma (AutoKuma)
 
@@ -65,7 +72,7 @@ tailscale serve status
 
 | Porta | Acesso | Serviço | Container | Uso |
 |-------|--------|---------|-----------|-----|
-| 20010 | HTTPS tailnet, porta **443** | homepage (repo HomePageServer) | 80 | Página inicial: `https://srv01.tail5569e.ts.net` |
+| 20010 | HTTPS tailnet, porta **443** | homepage | 20010 (rede host) | Página inicial: `https://srv01.tail5569e.ts.net` |
 | 20110 | HTTPS tailnet | jellyfin | 8096 | Web/API |
 | 20120 | HTTPS tailnet | navidrome | 4533 | Web/API (Subsonic) |
 | 20130 | HTTPS tailnet | immich | 2283 | Web/API |
@@ -89,4 +96,4 @@ tailscale serve status
    sudo firewall-cmd --permanent --add-port=20CS0/tcp && sudo firewall-cmd --reload
    ```
    Para um protocolo que não é HTTP, use `--tcp=20CS0 tcp://127.0.0.1:20CS0`.
-4. Atualize a tabela acima e, se ele tiver interface web, o `services.json`.
+4. Atualize a tabela acima e, se ele tiver interface web, o `homepage/services.json`.

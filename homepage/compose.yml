@@ -1,0 +1,18 @@
+# Homepage (Angular + nginx). O código vem do repo HomePageServer: o update.sh clona o repo
+# em src/, constrói a imagem e só troca o container se o build passar. Os dois repos chamam
+# o update.sh no deploy (este, pelo restart-changed.sh; o HomePageServer, pelo workflow dele).
+services:
+  homepage:
+    build: .
+    image: localhost/homepage:latest
+    container_name: homepage
+    restart: always
+    # Rede do host: o nginx fala com o Uptime Kuma em 127.0.0.1:20910 (que também usa a rede
+    # do host) e escuta só em 127.0.0.1:20010. O acesso é por https://srv01.tail5569e.ts.net
+    # (tailscale serve na 443, ver README.md).
+    network_mode: host
+    volumes:
+      # A pasta inteira, não arquivos soltos: o deploy troca o services.json e os ícones por
+      # arquivos novos, e um bind mount de arquivo continuaria vendo o antigo. O nginx só
+      # serve o services.json e imgs/ (ver nginx.conf).
+      - ./:/srv/homepage:ro,z

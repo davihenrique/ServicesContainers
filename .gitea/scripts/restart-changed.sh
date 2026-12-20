@@ -1,6 +1,7 @@
 #!/bin/sh
 # Recreates the containers of every service with changed or deleted files, or a rewritten
-# .env: podman compose down, then up. Services without a compose file left on the server
+# .env: podman compose down, then up. A service with its own update.sh (e.g. homepage, which
+# builds from another repo) runs that script instead. Services without a compose file left on the server
 # (removed services) are skipped; stop-removed.sh already stopped them.
 # A failing service does not stop the others; the step fails at the end.
 #
@@ -15,10 +16,7 @@ set -e
 . "$(dirname "$0")/ssh.sh"
 
 # shellcheck disable=SC2086 # space-separated lists on purpose
-# Root files (no "/", e.g. services.json) belong to no service
-SERVICE_PATHS=$(for file in $FILES $DELETE; do case "$file" in */*) echo "$file" ;; esac; done)
-# shellcheck disable=SC2086 # space-separated lists on purpose
-SERVICES=$(services_of $SERVICE_PATHS $ENV_CHANGED | tr '\n' ' ')
+SERVICES=$(services_of $FILES $DELETE $ENV_CHANGED | tr '\n' ' ')
 
 if [ -z "$SERVICES" ]; then
   echo "No service changed - nothing to restart"
@@ -41,6 +39,12 @@ for service in $SERVICES; do
   if [ -n "$foreign" ]; then
     echo "== $service: NOT recreating, container name used by another service: $foreign" >&2
     failed="$failed $service"
+    continue
+  fi
+
+  if [ -f "$DEST_DIR/$service/update.sh" ]; then
+    echo "== $service: running update.sh"
+    sh "$DEST_DIR/$service/update.sh" || failed="$failed $service"
     continue
   fi
 

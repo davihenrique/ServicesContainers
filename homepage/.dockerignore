@@ -1,0 +1,8 @@
+# Só src/ (sem .git e node_modules) e o nginx.conf entram no build
+*
+!src
+src/.git
+src/node_modules
+src/dist
+src/.angular
+!nginx.conf

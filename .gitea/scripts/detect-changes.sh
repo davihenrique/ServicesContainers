@@ -10,9 +10,7 @@
 #   delete.txt  deleted files inside service folders (to remove from the server)
 #   removed.txt service folders deleted entirely from the repo (to move to the trash)
 #   "yaml" / "deploy" / "delete" / "removed" in $GITHUB_OUTPUT (when set), space separated
-# Root files and dot folders (.gitea, ...) are never deployed or deleted, except the root
-# files listed in ROOT_FILES, which go to DEST_DIR itself (e.g. services.json -> /opt/services.json)
-# and are never deleted from the server.
+# Root files and dot folders (.gitea, ...) are never deployed or deleted.
 set -e
 
 ZERO="0000000000000000000000000000000000000000"
@@ -31,10 +29,8 @@ else
 fi
 
 SERVICE_FILES='^[^./][^/]*/'
-# Root files deployed to DEST_DIR (read by services outside this repo, e.g. the homepage)
-ROOT_FILES='^services\.json$'
 grep -E '\.ya?ml$' changed.txt > yaml.txt || true
-grep -E "$SERVICE_FILES|$ROOT_FILES" changed.txt > deploy.txt || true
+grep -E "$SERVICE_FILES" changed.txt > deploy.txt || true
 grep -E "$SERVICE_FILES" deleted.txt > delete.txt || true
 
 # Service folders with deleted files and nothing left in the repo
