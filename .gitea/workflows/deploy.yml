@@ -20,11 +20,6 @@ jobs:
     defaults:
       run:
         shell: sh
-    outputs:
-      yaml: ${{ steps.changes.outputs.yaml }}
-      deploy: ${{ steps.changes.outputs.deploy }}
-      delete: ${{ steps.changes.outputs.delete }}
-      removed: ${{ steps.changes.outputs.removed }}
     steps:
       - name: Install dependencies
         run: dnf install -y -q --setopt=install_weak_deps=False git-core yamllint
@@ -78,9 +73,6 @@ jobs:
       run:
         shell: sh
     env:
-      FILES: ${{ needs.validate.outputs.deploy }}
-      DELETE: ${{ needs.validate.outputs.delete }}
-      REMOVED: ${{ needs.validate.outputs.removed }}
       DEST_DIR: ${{ vars.DEST_DIR || '/opt' }}
       SSH_HOST: ${{ vars.SSH_HOST }}
       SSH_USER: ${{ vars.SSH_USER }}
@@ -91,7 +83,8 @@ jobs:
       - name: Install dependencies
         run: dnf install -y -q --setopt=install_weak_deps=False git-core openssh-clients tar
 
-      # Same checkout as the validate job, but shallow: the files of this commit are enough here
+      # Same checkout as the validate job, with the history: the changes are measured against
+      # the last successful deploy, which can be several pushes back
       - name: Checkout
         env:
           TOKEN: ${{ github.token }}
@@ -103,15 +96,37 @@ jobs:
           git init -q .
           git remote add origin "${{ github.server_url }}/${{ github.repository }}.git"
           git config http.extraHeader "Authorization: Basic $AUTH"
-          git fetch -q --no-tags --depth 1 origin "${{ github.sha }}"
-          git checkout -q --detach FETCH_HEAD
+          git fetch -q --no-tags origin "+${{ github.ref }}:refs/remotes/origin/current"
+          git checkout -q --detach "${{ github.sha }}"
           git config --unset http.extraHeader
+
+      # Base = commit of the last successful deploy (recorded on the server by the last step),
+      # so a push whose deploy failed is deployed again by the next one. Without it (first
+      # deploy, or the file was deleted to force a full deploy): the previous push.
+      - name: Read last deployed commit
+        id: deployed
+        env:
+          FALLBACK: ${{ github.event.before }}
+        run: sh .gitea/scripts/deployed-commit.sh read
+
+      - name: Detect changes since the last deploy
+        id: changes
+        env:
+          BASE: ${{ steps.deployed.outputs.base }}
+        run: sh .gitea/scripts/detect-changes.sh
 
       # Before the sync: a deleted compose file can no longer stop its containers
       - name: Stop removed services
+        env:
+          DELETE: ${{ steps.changes.outputs.delete }}
+          REMOVED: ${{ steps.changes.outputs.removed }}
         run: sh .gitea/scripts/stop-removed.sh
 
       - name: Sync files
+        env:
+          FILES: ${{ steps.changes.outputs.deploy }}
+          DELETE: ${{ steps.changes.outputs.delete }}
+          REMOVED: ${{ steps.changes.outputs.removed }}
         run: sh .gitea/scripts/sync-files.sh
 
       # ENV_<SERVICE> = the whole .env of each service, built from the secrets (see sync-env.sh).
@@ -136,5 +151,13 @@ jobs:
 
       - name: Restart changed services
         env:
+          FILES: ${{ steps.changes.outputs.deploy }}
+          DELETE: ${{ steps.changes.outputs.delete }}
           ENV_CHANGED: ${{ steps.env.outputs.changed }}
         run: sh .gitea/scripts/restart-changed.sh
+
+      # Only reached when every step above succeeded
+      - name: Record deployed commit
+        env:
+          HEAD_SHA: ${{ github.sha }}
+        run: sh .gitea/scripts/deployed-commit.sh write

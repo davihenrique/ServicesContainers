@@ -6,6 +6,7 @@ Serviços do servidor `srv01` (Fedora, podman rootful), cada um numa pasta com s
 
 Todo push em `main` dispara `.gitea/workflows/deploy.yml`:
 
+- **O que mudou:** a comparação é com o commit do **último deploy que deu certo**, gravado em `/opt/.deployed-commit` no fim de cada deploy, e não com o push anterior. Se um deploy falha, o próximo leva também os arquivos dele. Para forçar um deploy completo, apague esse arquivo e rode o workflow manualmente.
 - **Arquivos:** os que mudaram dentro de uma pasta de serviço vão para `/opt/<serviço>/` no servidor. Pastas apagadas do repo vão para `/opt/.trash/`.
 - **Raiz:** os arquivos da raiz, como este README, não vão para o servidor.
 - **Secrets:** cada serviço com secrets tem um bloco `ENV_<SERVIÇO>` no workflow, que vira o `.env` da pasta dele no servidor. Se faltar um secret, nenhum `.env` é gravado.
