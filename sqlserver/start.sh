@@ -3,6 +3,20 @@
 # SQL Server (processo principal do container).
 set -eu
 
+# Confere a política de senha do SQL Server antes de subir: com senha fraca ele sai logo no
+# setup e o container fica reiniciando, com o erro perdido no meio do log.
+# Regra: 8+ caracteres e 3 dos 4 grupos (maiúscula, minúscula, número, símbolo).
+senha_forte() {
+  [ "${#2}" -ge 8 ] || { echo "start.sh: $1 tem ${#2} caracteres, o mínimo é 8 (mude o secret no Gitea)" >&2; return 1; }
+  grupos=0
+  for classe in '[A-Z]' '[a-z]' '[0-9]' '[^A-Za-z0-9]'; do
+    if printf '%s' "$2" | grep -q "$classe"; then grupos=$((grupos + 1)); fi
+  done
+  [ "$grupos" -ge 3 ] || { echo "start.sh: $1 precisa de 3 destes: maiúscula, minúscula, número, símbolo (mude o secret no Gitea)" >&2; return 1; }
+}
+senha_forte MSSQL_SA_PASSWORD "$MSSQL_SA_PASSWORD" || exit 1
+senha_forte MSSQL_PASSWORD "$MSSQL_PASSWORD" || exit 1
+
 # Porta 8080 do container -> 127.0.0.1:20520 no host (roda como o usuário mssql da imagem)
 busybox-static httpd -p 8080 -h /www
 
